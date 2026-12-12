@@ -123,6 +123,8 @@ function makeOutputsRunDetail(overrides: Partial<RunDetail> = {}): RunDetail {
       overrides: 0,
       unverified_overrides: 0,
       mean_time_per_signal_ms: 4000,
+      rationale_median_chars: 0,
+      rationale_rejections: 0,
       verdict_mix: { material_threat: 1 },
     },
     events: [],

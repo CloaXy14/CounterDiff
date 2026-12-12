@@ -39,6 +39,14 @@ def verify_quote(
     return "unverified"
 
 
+CONFIDENCE_CAP_UNCORROBORATED = 0.9
+
+
+def _is_corroborated(chunks: Sequence[DiffChunk]) -> bool:
+    """Cited chunks span >= 2 distinct sections or >= 2 URLs (blueprint §5.7)."""
+    return len({c.section_label for c in chunks}) >= 2 or len({c.url for c in chunks}) >= 2
+
+
 def compute_evidence_strength(
     grounded: bool,
     chunks: Sequence[DiffChunk],
@@ -47,7 +55,7 @@ def compute_evidence_strength(
     if not chunks:
         return 0.0, "weak"
     max_score = max(c.score for c in chunks)
-    corroborated = len({c.section_label for c in chunks}) >= 2 or len({c.url for c in chunks}) >= 2
+    corroborated = _is_corroborated(chunks)
     score = round(
         0.5 * (1.0 if grounded else 0.0)
         + 0.3 * min(1.0, max_score)
@@ -77,7 +85,11 @@ def enrich_signal(
 
     cited_chunks = [chunks_by_id[cid] for cid in sig.chunk_ids]
     strength, label = compute_evidence_strength(grounded, cited_chunks)
+    # Warn on the model's raw score: the cap below must not hide its overconfidence.
     overconfident = (sig.confidence_score - strength) > OVERCONFIDENCE_GAP
+    # §10.6: self-reported confidence above 0.9 needs corroboration; the prompt asks, this enforces.
+    if sig.confidence_score > CONFIDENCE_CAP_UNCORROBORATED and not _is_corroborated(cited_chunks):
+        sig = sig.model_copy(update={"confidence_score": CONFIDENCE_CAP_UNCORROBORATED})
 
     correction: ProvenanceCorrection | None = None
     if sig.source_url != qc.url or sig.section_label != qc.section_label:

@@ -182,6 +182,8 @@ export default function Gate() {
   const [submitModalOpen, setSubmitModalOpen] = useState(false);
 
   const signalOpenedAtRef = useRef<number>(Date.now());
+  // §6.1 rejection count: save attempts blocked by the rationale checks, per signal.
+  const rationaleRejectionsRef = useRef<Map<string, number>>(new Map());
 
   const decisionMap = useMemo(() => {
     const map = new Map<string, Decision>();
@@ -434,7 +436,14 @@ export default function Gate() {
       activeAiText,
       activeSignal.founder_created,
     );
+    const rejections = rationaleRejectionsRef.current;
+    const countRejection = () =>
+      rejections.set(
+        activeSignal.signal_id,
+        (rejections.get(activeSignal.signal_id) ?? 0) + 1,
+      );
     if (rationaleValidation) {
+      countRejection();
       return;
     }
 
@@ -451,6 +460,11 @@ export default function Gate() {
         override_severity: currentForm.overrideSeverity || null,
         manually_verified_quote: currentForm.manuallyVerifiedQuote,
         time_on_signal_ms: elapsedMs,
+        // The server rejects values above 1000; capping here keeps the signal saveable.
+        rationale_rejections: Math.min(
+          rejections.get(activeSignal.signal_id) ?? 0,
+          1000,
+        ),
       });
 
       queryClient.setQueryData<RunDetail>(["run", id], (prev) => {
@@ -495,6 +509,14 @@ export default function Gate() {
       setAttemptedSave(false);
       void queryClient.invalidateQueries({ queryKey: ["run", id] });
     } catch (err) {
+      // Only rationale rejections count; other 422s (unverified quote, other fields) don't.
+      if (
+        err instanceof ApiError &&
+        err.status === 422 &&
+        /own words|Explain your reasoning|rationale:/i.test(err.message)
+      ) {
+        countRejection();
+      }
       setSaveError(
         err instanceof Error ? err.message : "Failed to save decision.",
       );
@@ -740,6 +762,22 @@ export default function Gate() {
     const idSet = new Set(activeSignal.chunk_ids);
     return run.diff.chunks.filter((chunk) => idSet.has(chunk.chunk_id));
   }, [activeSignal, run]);
+
+  // F17: below-threshold edits stay inspectable at the gate, not only on the No-change screen.
+  const minorChunks = useMemo(
+    () => (run?.diff.chunks ?? []).filter((chunk) => !chunk.material),
+    [run?.diff.chunks],
+  );
+
+  const liveFetchedUrls = useMemo(
+    () =>
+      new Set(
+        (run?.snapshots ?? [])
+          .filter((s) => s.role === "t0" && s.source === "live_fetch")
+          .map((s) => s.url),
+      ),
+    [run?.snapshots],
+  );
 
   const promoChunkIdSet = useMemo(
     () => new Set(run?.diff.promo_chunk_ids ?? []),
@@ -1077,6 +1115,45 @@ export default function Gate() {
                   </ul>
                 </div>
               ) : null}
+
+              {minorChunks.length > 0 ? (
+                <details className="rounded-xl border border-slate-200 bg-white p-4">
+                  <summary className="cursor-pointer text-xs font-semibold uppercase tracking-wide text-slate-700">
+                    {`Minor changes (${minorChunks.length})`}
+                  </summary>
+                  <p className="mt-1 text-xs text-slate-600">
+                    {`Edits below the materiality threshold (score < ${run.diff.threshold.toFixed(2)}). Not sent to the AI.`}
+                  </p>
+                  <ul className="mt-3 space-y-2.5">
+                    {minorChunks.map((chunk) => (
+                      <li
+                        key={chunk.chunk_id}
+                        className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono font-semibold text-slate-700">
+                            {chunk.chunk_id}
+                          </span>
+                          <span className="tabular-nums text-[11px] text-slate-600">
+                            {`${chunk.op} · ${chunk.score.toFixed(2)}`}
+                          </span>
+                        </div>
+                        <p className="mt-1 font-medium text-slate-900">
+                          {chunk.section_label}
+                        </p>
+                        <p className="mt-1 whitespace-pre-wrap text-[11px] text-slate-600">
+                          <span className="font-semibold">Before: </span>
+                          {chunk.before_text || "—"}
+                        </p>
+                        <p className="mt-0.5 whitespace-pre-wrap text-[11px] text-slate-600">
+                          <span className="font-semibold">After: </span>
+                          {chunk.after_text || "—"}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ) : null}
             </aside>
 
             {/* Main Gate Workspace */}
@@ -1100,7 +1177,10 @@ export default function Gate() {
                           </span>
                         </div>
                       </div>
-                      <DiffView chunks={[activeManualChunk]} />
+                      <DiffView
+                        chunks={[activeManualChunk]}
+                        liveFetchedUrls={liveFetchedUrls}
+                      />
                     </div>
                     <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
                       <h2 className="font-semibold">
@@ -1155,6 +1235,7 @@ export default function Gate() {
                         afterQuote={activeSignal.llm.after_quote}
                         sourceUrl={activeSignal.source_url}
                         sectionLabel={activeSignal.section_label}
+                        liveFetchedUrls={liveFetchedUrls}
                       />
                     </div>
 

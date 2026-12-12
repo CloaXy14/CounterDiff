@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import statistics
 from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
@@ -234,6 +235,7 @@ def verify_audit_chain(events: Sequence[AuditEvent]) -> tuple[bool, str]:
 def compute_cognitive_metrics(
     signals: Sequence[SignalRow],
     decisions: Sequence[DecisionRow],
+    events: Sequence[AuditEventRow] = (),
 ) -> dict[str, Any]:
     """Aggregate founder judgment, gut-to-final shift, override, and timing metrics."""
     signals_by_id = {sig.id: sig for sig in signals}
@@ -279,6 +281,18 @@ def compute_cognitive_metrics(
                 unverified_overrides += 1
 
     mean_time = round(sum(times_ms) / len(times_ms), 2) if times_ms else 0.0
+    rationale_lengths = [len(dec.rationale) for dec in decisions if dec.rationale]
+
+    # Max per signal: the client count is cumulative per page session, and re-saves repeat it.
+    rejections_by_signal: dict[str, int] = {}
+    for ev in events:
+        if ev.type != "decision_saved":
+            continue
+        payload = _safe_json_loads(ev.payload_json, {})
+        sid = str(payload.get("signal_id", ""))
+        count = payload.get("rationale_rejections", 0)
+        if isinstance(count, int) and count > rejections_by_signal.get(sid, 0):
+            rejections_by_signal[sid] = count
 
     return {
         "signals_total": len(signals),
@@ -288,6 +302,10 @@ def compute_cognitive_metrics(
         "unverified_overrides": unverified_overrides,
         "mean_time_per_signal_ms": mean_time,
         "verdict_mix": verdict_mix,
+        "rationale_median_chars": (
+            float(statistics.median(rationale_lengths)) if rationale_lengths else 0.0
+        ),
+        "rationale_rejections": sum(rejections_by_signal.values()),
     }
 
 
@@ -593,7 +611,7 @@ def build_audit_log(
         outputs=_build_outputs_section(run, diff_meta, drafts),
         llm_usage=_build_llm_usage_section(llm_calls),
         frugality=_build_frugality_section(diff_meta),
-        cognitive_metrics=compute_cognitive_metrics(signals, decisions),
+        cognitive_metrics=compute_cognitive_metrics(signals, decisions, audit_rows),
         events=events,
         chain_head=chain_head,
     )

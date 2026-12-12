@@ -78,6 +78,8 @@ function makeBaseRunDetail(overrides: Partial<RunDetail> = {}): RunDetail {
       overrides: 0,
       unverified_overrides: 0,
       mean_time_per_signal_ms: 0,
+      rationale_median_chars: 0,
+      rationale_rejections: 0,
       verdict_mix: {},
     },
     events: [],
@@ -144,6 +146,42 @@ afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
+});
+
+describe("F15 confidential-data notice on Setup text fields", () => {
+  it("describes every field sent to the LLM with a free-tier privacy notice", () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        new Response(JSON.stringify({ scenarios: [] }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      ),
+    );
+    renderWithProviders("/");
+
+    for (const label of [
+      /Your product name/i,
+      /Positioning \(2–3 sentences\)/i,
+      /ICP \(ideal customer profile\)/i,
+      /Key differentiator/i,
+    ]) {
+      expect(screen.getByLabelText(label)).toHaveAccessibleDescription(
+        /free-tier LLM\. Don't include confidential data/i,
+      );
+    }
+
+    fireEvent.click(screen.getByRole("radio", { name: /Paste HTML \/ Text/i }));
+    for (const label of [
+      /T-1 baseline \(URL 1\)/i,
+      /T0 current \(optional, URL 1\)/i,
+    ]) {
+      expect(screen.getByLabelText(label)).toHaveAccessibleDescription(
+        /free-tier LLM\. Don't paste confidential data/i,
+      );
+    }
+  });
 });
 
 describe("Phase 6 Setup Paste mode & Wayback guard", () => {
