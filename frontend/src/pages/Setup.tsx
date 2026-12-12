@@ -489,6 +489,7 @@ export default function Setup() {
               </label>
               <input
                 id="setup-product-name"
+                aria-describedby="setup-positioning-privacy"
                 type="text"
                 maxLength={120}
                 value={productName}
@@ -531,6 +532,7 @@ export default function Setup() {
             </div>
             <textarea
               id="setup-positioning"
+              aria-describedby="setup-positioning-privacy"
               rows={3}
               maxLength={600}
               value={positioning}
@@ -555,6 +557,7 @@ export default function Setup() {
               </div>
               <input
                 id="setup-icp"
+                aria-describedby="setup-positioning-privacy"
                 type="text"
                 maxLength={200}
                 value={icp}
@@ -578,6 +581,7 @@ export default function Setup() {
               </div>
               <input
                 id="setup-differentiator"
+                aria-describedby="setup-positioning-privacy"
                 type="text"
                 maxLength={200}
                 value={keyDifferentiator}
@@ -587,6 +591,14 @@ export default function Setup() {
               />
             </div>
           </div>
+
+          <p
+            id="setup-positioning-privacy"
+            className="text-xs font-medium text-slate-600"
+          >
+            Your product name, positioning, ICP and differentiator are sent to a
+            free-tier LLM. Don&apos;t include confidential data.
+          </p>
 
           <div>
             <div className="flex items-center justify-between gap-2">
@@ -696,6 +708,13 @@ export default function Setup() {
                     Paste T-1 baseline HTML or plain text copied from the page.
                     Leave T0 blank to fetch the current page live.
                   </p>
+                  <p
+                    id="setup-paste-privacy"
+                    className="mt-0.5 text-[11px] font-medium leading-4 text-slate-600"
+                  >
+                    Changes found in pasted text are sent to a free-tier LLM.
+                    Don&apos;t paste confidential data.
+                  </p>
                 </div>
                 <span className="text-[11px] font-medium text-slate-600">
                   PII scrubbed automatically before storage
@@ -751,6 +770,7 @@ export default function Setup() {
                             id={`paste-t1-${index}`}
                             rows={4}
                             value={pair.t_minus_1}
+                            aria-describedby="setup-paste-privacy"
                             aria-invalid={t1Over || undefined}
                             onChange={(e) =>
                               handlePasteFieldChange(
@@ -801,6 +821,7 @@ export default function Setup() {
                             id={`paste-t0-${index}`}
                             rows={4}
                             value={pair.t0}
+                            aria-describedby="setup-paste-privacy"
                             aria-invalid={t0Over || undefined}
                             onChange={(e) =>
                               handlePasteFieldChange(

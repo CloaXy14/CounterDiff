@@ -630,7 +630,7 @@ async def get_run(run_id: str, request: Request) -> dict[str, Any]:
         "llm_calls": llm_call_items,
         "frugality": frugality_payload,
         "telemetry": telemetry.model_dump(),
-        "cognitive_metrics": compute_cognitive_metrics(signals, decisions),
+        "cognitive_metrics": compute_cognitive_metrics(signals, decisions, audit_events),
         "events": [
             {
                 "seq": ev.seq,

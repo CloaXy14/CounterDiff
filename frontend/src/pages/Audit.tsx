@@ -331,7 +331,7 @@ export default function Audit() {
             <h2 className="text-base font-semibold text-slate-900">
               Cognitive &amp; Gate Metrics
             </h2>
-            <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
                 <dt className="text-[11px] font-medium text-slate-600">
                   Signals
@@ -380,6 +380,22 @@ export default function Audit() {
                   {formatDurationMs(
                     run.cognitive_metrics.mean_time_per_signal_ms,
                   )}
+                </dd>
+              </div>
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                <dt className="text-[11px] font-medium text-slate-600">
+                  Median rationale length
+                </dt>
+                <dd className="tabular-nums mt-1 text-lg font-semibold text-slate-900">
+                  {`${formatNumber(run.cognitive_metrics.rationale_median_chars)} chars`}
+                </dd>
+              </div>
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                <dt className="text-[11px] font-medium text-slate-600">
+                  Rationale rejections
+                </dt>
+                <dd className="tabular-nums mt-1 text-lg font-semibold text-slate-900">
+                  {formatNumber(run.cognitive_metrics.rationale_rejections)}
                 </dd>
               </div>
             </dl>

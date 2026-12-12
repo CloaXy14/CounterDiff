@@ -7,7 +7,12 @@ export interface DiffViewProps {
   sourceUrl?: string;
   sectionLabel?: string;
   op?: string;
+  /** URLs whose T0 snapshot the server fetched live; price changes on them get the F5 region note. */
+  liveFetchedUrls?: ReadonlySet<string>;
 }
+
+// F5: deterministic price check (the AI's change_type stays hidden until the gut verdict).
+const PRICE_PATTERN = /[€$£]\s?\d|\d\s?(?:[€$£]|(?:EUR|USD|GBP|CHF)\b)/i;
 
 function toSafeHttpUrl(rawUrl: string | undefined): string | null {
   if (!rawUrl) {
@@ -57,6 +62,7 @@ export function DiffView({
   sourceUrl = "",
   sectionLabel = "",
   op = "modified",
+  liveFetchedUrls,
 }: DiffViewProps) {
   const items: RenderItem[] =
     chunks && chunks.length > 0
@@ -88,6 +94,10 @@ export function DiffView({
     <div className="space-y-3">
       {items.map((item) => {
         const safeHref = toSafeHttpUrl(item.url);
+        const showRegionNote =
+          liveFetchedUrls?.has(item.url) === true &&
+          (PRICE_PATTERN.test(item.beforeText) ||
+            PRICE_PATTERN.test(item.afterText));
 
         return (
           <div
@@ -170,6 +180,13 @@ export function DiffView({
                 </p>
               </div>
             </div>
+
+            {showRegionNote ? (
+              <p className="mt-2 text-[11px] font-medium text-slate-600">
+                Fetched from the EU (Frankfurt) on the hosted demo. Prices and
+                currency may differ in your region.
+              </p>
+            ) : null}
 
             {item.keywordsAdded.length > 0 || item.keywordsRemoved.length > 0 ? (
               <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2.5">

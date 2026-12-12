@@ -171,3 +171,41 @@ def test_verify_classification_rejects_unknown_and_dedups_and_flags_overconfiden
     assert res.signals[0].evidence_label == "weak"
     assert res.signals[0].overconfident is True
     assert res.signals[1].llm.chunk_ids == ["c02"]
+
+
+def test_confidence_above_cap_is_clamped_only_without_corroboration() -> None:
+    """Blueprint §10.6: confidence > 0.9 needs >= 2 sections or URLs to stand."""
+    c1 = _chunk("c01", score=0.9)
+    c2 = _chunk("c02", section="Pricing > Scale", score=0.9)
+    quotes = {
+        "before_quote": "Team — €8 per user / month",
+        "after_quote": "Team — €10 per user / month",
+        "confidence_score": 0.97,
+    }
+
+    lone = _signal(chunk_ids=["c01"], quote_chunk_id="c01", **quotes)  # type: ignore[arg-type]
+    backed = _signal(chunk_ids=["c01", "c02"], quote_chunk_id="c01", **quotes)  # type: ignore[arg-type]
+
+    res_lone = verify_classification(ClassificationOutput(signals=[lone]), [c1])
+    res_backed = verify_classification(ClassificationOutput(signals=[backed]), [c1, c2])
+
+    assert res_lone.signals[0].llm.confidence_score == 0.9
+    assert res_backed.signals[0].llm.confidence_score == 0.97
+
+
+def test_overconfidence_warning_uses_raw_score_before_cap() -> None:
+    """Review finding: capping 0.99 -> 0.9 must not hide a 0.352 overconfidence gap."""
+    c1 = _chunk("c01", score=0.46)  # strength = 0.5 grounded + 0.3 * 0.46 = 0.638
+    sig = _signal(
+        chunk_ids=["c01"],
+        quote_chunk_id="c01",
+        before_quote="Team — €8 per user / month",
+        after_quote="Team — €10 per user / month",
+        confidence_score=0.99,
+    )
+
+    enriched = verify_classification(ClassificationOutput(signals=[sig]), [c1]).signals[0]
+
+    assert enriched.evidence_strength == 0.638
+    assert enriched.overconfident is True
+    assert enriched.llm.confidence_score == 0.9

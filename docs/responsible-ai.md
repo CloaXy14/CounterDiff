@@ -26,7 +26,7 @@ Every statement below describes the code as built (checked against `main` on 202
 
 **How long.** Runs are deleted automatically after 7 days, or earlier if the free server restarts. You can delete a run at any time with the delete button on the Audit page, which removes the run and everything attached to it.
 
-**What you should not type.** Anything sent to a free AI tier may be kept and read by the provider. Do not enter confidential or personal information in the positioning, rationale or paste fields. If your positioning is sensitive, self-host RivalDiff with a local Ollama model so no text leaves your machine.
+**What you should not type.** Anything sent to a free AI tier may be kept and read by the provider. Do not enter confidential or personal information in the positioning fields (product name, positioning, ICP, differentiator), the rationale field or the paste fields. If your positioning is sensitive, self-host RivalDiff with a local Ollama model so no text leaves your machine.
 
 **Your API key.** If you use "bring your own key", the key stays in your browser's memory, is sent only as a request header, is removed from the request before anything is logged, and is never stored or exported.
 
@@ -113,7 +113,7 @@ Status: **Built** = in the code with tests; **Partial** = the main mitigation is
 | F2 | Bot protection or CAPTCHA | 403/429/503 with challenge markers | Fetch stops, no bypass; paste mode offered | Built |
 | F3 | robots.txt disallows the page | robots.txt check | URL skipped with an explanation; paste mode offered | Built |
 | F4 | A/B test variant captured | Not detectable from one fetch | The AI must give a "why you might ignore this" counter-interpretation (`ab_test` is one option); "Needs more evidence" verdict. The planned double fetch 60 s apart is not built | Partial |
-| F5 | Regional or currency pricing | Backend fetches from Frankfurt | `regional_variation` counter-interpretation. The planned "Fetched from the EU" note under price diffs is not built | Partial |
+| F5 | Regional or currency pricing | Backend fetches from Frankfurt | `regional_variation` counter-interpretation, and a note under every price change on a live-fetched page: "Fetched from the EU (Frankfurt) on the hosted demo. Prices and currency may differ in your region." A change counts as a price when its text has a currency symbol or code next to a number (deterministic, so the AI's read stays hidden before the gut verdict). Demo fixtures and pasted pages get no note, because they were not fetched from Frankfurt | Built |
 | F6 | Temporary promotion | Promo keywords in the lexicon | Chunk is flagged as a possible promo in the gate | Built |
 | F7 | Prices in images, canvas or PDFs | Not detectable | Paste mode; stated in the limitations | Documented |
 | F8 | Full redesign (same offer, new layout) | More than 40 material chunks | Redesign warning; only the top 24 chunks go to the AI, the rest are listed as not analyzed | Built |
@@ -123,16 +123,16 @@ Status: **Built** = in the code with tests; **Partial** = the main mitigation is
 | F12 | Prompt injection in a competitor page | Page text sent inside data tags; strict JSON schema; provenance set by code, not the model | Covered by an injection fixture test; the injected text appears as ordinary page content | Built |
 | F13 | Free-tier rate limit or outage | Router | Fallback chain of 6 models; demo mode falls back to a recorded replay, live mode to "AI unavailable" with retry or BYOK; drafting falls back to templates. The Frugality Meter shows the path taken | Built |
 | F14 | Free server cold start or restart wipes SQLite | `/healthz` latency; 404 on an old run | Cold-start banner; audit exports are downloaded to the founder's machine. The planned static offline replay is not built | Partial |
-| F15 | Founder pastes confidential data | Not detectable | Warning under the rationale field; local mode. The warning is not yet shown under the positioning and paste fields | Partial |
+| F15 | Founder pastes confidential data | Not detectable | A "sent to a free-tier LLM, don't include confidential data" notice under the positioning fields (product name, positioning, ICP, differentiator), the paste fields and the rationale field, each linked to its field for screen readers; local mode via `OLLAMA_BASE_URL` | Built |
 | F16 | Non-English page | `<html lang>` | Non-English language shown in the gate; English and French keywords only | Built |
-| F17 | Subtle change below the 0.45 threshold | Score below threshold | Minor changes are listed on the "No material change" screen. They are not listed in the gate when other changes were material | Partial |
+| F17 | Subtle change below the 0.45 threshold | Score below threshold | Minor changes are listed on the "No material change" screen and, when other changes were material, in a collapsed "Minor changes (n)" section of the gate sidebar with their before/after text. They are not sent to the AI | Built |
 | F18 | Comparative-advertising risk in drafts | Competitor-name and superlative checks | Draft flagged; every draft stays `DRAFT` until the founder accepts, edits or rejects it | Built |
 
 ## Bias and cognitive risks
 
 | Risk | Source | Mitigation |
 |---|---|---|
-| Severity inflation | Models tend to treat any change as important | Mandatory counter-interpretation with equal visual weight; deterministic evidence-strength score; a warning when the model's self-reported confidence exceeds evidence strength by more than 0.35. (The spec's hard 0.9 confidence cap is not built.) |
+| Severity inflation | Models tend to treat any change as important | Mandatory counter-interpretation with equal visual weight; deterministic evidence-strength score; a warning when the model's self-reported confidence exceeds evidence strength by more than 0.35; a hard cap that lowers self-reported confidence above 0.9 to 0.9 unless the cited chunks span at least 2 sections or 2 URLs (`verifier.py`). |
 | Enterprise or US-centric framing | Training-data skew | Severity is judged against the founder's own positioning; the strategic stance is always the founder's choice |
 | English-centric reasoning | Model and keyword bias | French keywords in the lexicon; other languages are a stated limitation |
 | Anchoring on the AI's reading | Human factor | The founder records a blind gut verdict before seeing the AI's view; gut-to-final changes are measured in the audit log's cognitive metrics |

@@ -441,6 +441,9 @@ export const CognitiveMetricsSchema = z.object({
   unverified_overrides: z.number().int(),
   mean_time_per_signal_ms: z.number(),
   verdict_mix: z.record(z.string(), z.number()),
+  // Defaults keep older backends and fixtures without these fields parseable.
+  rationale_median_chars: z.number().default(0),
+  rationale_rejections: z.number().int().default(0),
 });
 export type CognitiveMetrics = z.infer<typeof CognitiveMetricsSchema>;
 
@@ -556,6 +559,7 @@ export const SignalDecisionInSchema = z
     override_severity: SeveritySchema.nullable().optional(),
     manually_verified_quote: z.boolean().optional(),
     time_on_signal_ms: z.number().int().min(0),
+    rationale_rejections: z.number().int().min(0).optional(),
   })
   .superRefine((val, ctx) => {
     if (val.verdict === "material_threat" && val.stance === null) {

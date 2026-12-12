@@ -138,6 +138,8 @@ class SignalDecisionIn(BaseModel):
     override_severity: Severity | None = None
     manually_verified_quote: bool = False
     time_on_signal_ms: Annotated[int, Field(ge=0)]
+    # Client-side save attempts blocked by the rationale checks (blueprint §6.1 "rejection count").
+    rationale_rejections: Annotated[int, Field(ge=0, le=1000)] = 0
 
     @model_validator(mode="after")
     def _rules(self) -> SignalDecisionIn:

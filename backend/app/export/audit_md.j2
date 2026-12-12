@@ -124,7 +124,7 @@ No synthesis outputs generated at export time.
 {%- set cog = a.cognitive_metrics | default({}) %}
 - **Naive tokens (clean text / raw HTML):** {{ frug.naive_tokens_clean | default(0) }} / {{ frug.naive_tokens_raw_html | default(0) }}
 - **Diff prompt tokens (est.):** {{ frug.diff_prompt_tokens_est | default(0) }} (saved {{ "%.1f" | format((frug.saved_pct_clean | default(0.0)) * 100) }}% vs clean, {{ "%.1f" | format((frug.saved_pct_raw | default(0.0)) * 100) }}% vs raw HTML)
-- **Cognitive metrics:** total={{ cog.signals_total | default(0) }}, gut→final changed={{ cog.gut_final_changed | default(0) }}, gut skipped={{ cog.gut_skipped | default(0) }}, overrides={{ cog.overrides | default(0) }}, unverified overrides={{ cog.unverified_overrides | default(0) }}, mean time/signal={{ cog.mean_time_per_signal_ms | default(0) }} ms
+- **Cognitive metrics:** total={{ cog.signals_total | default(0) }}, gut→final changed={{ cog.gut_final_changed | default(0) }}, gut skipped={{ cog.gut_skipped | default(0) }}, overrides={{ cog.overrides | default(0) }}, unverified overrides={{ cog.unverified_overrides | default(0) }}, mean time/signal={{ cog.mean_time_per_signal_ms | default(0) }} ms, median rationale={{ cog.rationale_median_chars | default(0) }} chars, rationale rejections={{ cog.rationale_rejections | default(0) }}
 
 ## LLM Usage
 {%- set usage = a.llm_usage | default({}) -%}

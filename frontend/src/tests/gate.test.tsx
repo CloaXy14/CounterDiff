@@ -149,6 +149,8 @@ function makeRunDetail(overrides: Partial<RunDetail> = {}): RunDetail {
       overrides: 0,
       unverified_overrides: 0,
       mean_time_per_signal_ms: 0,
+      rationale_median_chars: 0,
+      rationale_rejections: 0,
       verdict_mix: {},
     },
     events: [],
@@ -479,6 +481,112 @@ describe("Milestone M3: Strategic Stance Gate", () => {
       String(u).endsWith("/decision") && i?.method === "PUT",
     );
     expect(decisionCalls).toHaveLength(0);
+
+    // §6.1 rejection count: the 5 blocked attempts travel with the first valid save.
+    fireEvent.change(textarea, {
+      target: {
+        value: "Our agency buyers compare flat pricing, not per-seat list prices.",
+      },
+    });
+    fireEvent.click(saveBtn);
+    await waitFor(() => {
+      const put = fetchMock.mock.calls.find(([u, i]) =>
+        String(u).endsWith("/decision") && i?.method === "PUT",
+      );
+      expect(put).toBeDefined();
+      expect(JSON.parse(String(put?.[1]?.body))).toMatchObject({
+        rationale_rejections: 5,
+      });
+    });
+  });
+
+  it("counts only rationale 422s from the server as rationale rejections", async () => {
+    runState.decisions = [
+      {
+        signal_id: "sig_01",
+        gut_verdict: "threat",
+        gut_skipped: false,
+        gut_at: "2026-12-08T10:01:30Z",
+        verdict: null,
+        stance: null,
+        rationale: null,
+        override_change_type: null,
+        override_severity: null,
+        manually_verified_quote: false,
+        time_on_signal_ms: 0,
+        decided_at: null,
+      },
+    ];
+    const serverErrors = [
+      "This quote wasn't found in the source. Check the diff first.",
+      "Use your own words: why does this fit your buyers?",
+    ];
+    const defaultImpl = fetchMock.getMockImplementation() as typeof fetch;
+    fetchMock.mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const detail =
+        String(input).endsWith("/decision") && init?.method === "PUT"
+          ? serverErrors.shift()
+          : undefined;
+      return detail
+        ? new Response(JSON.stringify({ detail }), {
+            status: 422,
+            headers: { "Content-Type": "application/json" },
+          })
+        : defaultImpl(input, init);
+    });
+
+    renderGate();
+    await screen.findByText(/STEP C · Your call/i);
+    fireEvent.click(screen.getByRole("radio", { name: /Ignore \/ noise/i }));
+    fireEvent.change(
+      screen.getByLabelText(/Why does this fit your strategy and buyers/i),
+      {
+        target: {
+          value: "Our agency buyers compare flat pricing, not per-seat list prices.",
+        },
+      },
+    );
+    const saveBtn = screen.getByRole("button", { name: /Save & next signal/i });
+
+    fireEvent.click(saveBtn);
+    await screen.findByText(/This quote wasn't found in the source/i);
+    fireEvent.click(saveBtn);
+    await screen.findByText(/Use your own words/i);
+    fireEvent.click(saveBtn);
+
+    await waitFor(() => {
+      const puts = fetchMock.mock.calls.filter(([u, i]) =>
+        String(u).endsWith("/decision") && i?.method === "PUT",
+      );
+      expect(puts).toHaveLength(3);
+      expect(JSON.parse(String(puts[2][1]?.body))).toMatchObject({
+        rationale_rejections: 1,
+      });
+    });
+  });
+
+  it("lists below-threshold chunks under an expandable Minor changes section (F17)", async () => {
+    runState.diff.chunks.push({
+      chunk_id: "c03",
+      url: "https://checkwise.example/pricing",
+      section_label: "Footer",
+      kind: "paragraph",
+      op: "modified",
+      before_text: "Made with care in Lyon",
+      after_text: "Made with love in Lyon",
+      score: 0.12,
+      numeric_delta: false,
+      keyword_delta: false,
+      keywords_added: [],
+      keywords_removed: [],
+      material: false,
+    });
+
+    renderGate();
+    const summary = await screen.findByText("Minor changes (1)");
+    expect(summary.closest("details")).not.toHaveAttribute("open");
+    expect(screen.getByText(/Made with love in Lyon/)).toBeInTheDocument();
+    expect(screen.getByText(/score < 0\.45/)).toBeInTheDocument();
   });
 
   it("disables Material threat for unverified quotes until founder checks verification box", async () => {

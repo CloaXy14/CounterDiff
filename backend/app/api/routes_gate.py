@@ -241,6 +241,7 @@ async def put_signal_decision(
             "override_severity": row.override_severity,
             "manually_verified_quote": row.manually_verified_quote,
             "time_on_signal_ms": row.time_on_signal_ms,
+            "rationale_rejections": decision.rationale_rejections,
         },
     )
     return {
