@@ -91,7 +91,7 @@ Python 3.12 runtime and standard library (`difflib`, `html`, `ipaddress`, `json`
 | Image | Role | License |
 |---|---|---|
 | `python:3.12-slim` | Non-root Python 3.12 runtime image for FastAPI backend | Debian / PSF |
-| `node:20-alpine` | Multi-stage Node.js 20 builder image for frontend Vite bundle | MIT / Alpine |
+| `node:22-alpine` | Multi-stage Node.js 22 builder image for frontend Vite bundle | MIT / Alpine |
 | `nginx:1.27-alpine` | Static SPA server and `/api` reverse-proxy runtime image | BSD-2-Clause |
 | `ghcr.io/astral-sh/uv` | Fast deterministic Python package manager (`uv sync --frozen`) in backend build | MIT / Apache-2.0 |
 | `ollama/ollama` | Optional local open-weight model runner (`--profile ollama` for `qwen3:8b`) | MIT |

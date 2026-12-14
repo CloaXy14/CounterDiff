@@ -2,7 +2,7 @@
 
 Paste each section below into the matching Devpost field. Outline from [`blueprint.md`](../blueprint.md) §11.2.
 
-> **Before pasting**, replace every `TODO(team)` (search this file for `TODO`). Open items: live URL (Vercel), video link, gate GIF, measured time-saved and token numbers (Day 8 and benchmark), the Gemini EEA decision, and team names. Then click every link from an incognito window (§11.1 "Done when").
+> **Before pasting**, replace every `TODO(team)` (search this file for `TODO`). Open items: video link, gate GIF, measured time-saved and token numbers (Day 8 and benchmark), the Gemini EEA decision, and team names. Then click every link from an incognito window (§11.1 "Done when").
 
 ---
 
@@ -122,10 +122,11 @@ Full statement: [AI Disclosure](https://github.com/CloaXy14/RivalDiff/blob/main/
 
 ## Try it out
 
-- **Live demo:** `TODO(team): Vercel URL` (backend: https://rivaldiff.onrender.com; first load may take ~45 s while the free server wakes up)
+- **Live demo:** https://rivaldiff-alpha.vercel.app (backend: https://rivaldiff.onrender.com; first load may take ~45 s while the free server wakes up)
 - **Demo video:** `TODO(team): YouTube link`
 - **Code:** https://github.com/CloaXy14/RivalDiff
 - **Judge quickstart (all paths €0):** https://github.com/CloaXy14/RivalDiff/blob/main/docs/judge-quickstart.md
+- **French documentation (EN summary):** https://github.com/CloaXy14/RivalDiff/blob/main/docs/fr/README.fr.md
 
 ## Built with
 

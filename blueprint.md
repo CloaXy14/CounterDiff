@@ -116,76 +116,86 @@ RivalDiff runs a **5-stage pipeline**. Stages 1–2 are deterministic and cost 0
 The source lives in `docs/architecture.mmd`. Export it with `make diagram` (runs `scripts/export_diagram.sh`, which uses `npx -p @mermaid-js/mermaid-cli@12.2.0 mmdc` when `mmdc` is not installed; the PNG uses `-b white --size 2400`).
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph Client["Browser: React SPA on Vercel Hobby"]
-    S0["S0 Setup and Demo picker"]
-    S1["S1 Pipeline progress"]
-    S2["S2 Strategic Stance Gate"]
-    S3["S3 Outputs and Draft review"]
-    S4["S4 Audit log and Export"]
-    Meter["Frugality Meter (always visible)"]
-    BYOK["BYOK key (memory only)"]
+    Setup["Setup<br/>demo, live URLs or pasted page"]
+    Progress["Progress<br/>polls the run every 1 s"]
+    Gate["Strategic Stance Gate<br/>blind gut call, then verdict,<br/>stance and rationale"]
+    Outputs["Outputs<br/>accept, edit or reject each DRAFT"]
+    AuditPg["Audit export<br/>JSON and Markdown"]
+    Meter["Frugality Meter<br/>calls, tokens, % saved, €0.00"]
+    BYOK["BYOK key<br/>browser memory only"]
   end
 
-  subgraph API["FastAPI on Render free tier, Frankfurt"]
-    Orch["Run Orchestrator and State Machine"]
-    subgraph Det["Deterministic core: 0 tokens"]
-      Guard["URL guard: scheme, SSRF, denylists"]
-      Robots["robots.txt check (RFC 9309)"]
-      Fetch["httpx fetcher (1 req per URL)"]
-      Extract["Extractor and boilerplate strip"]
-      PII["PII scrubber"]
-      Noise["Normalizer and noise masks"]
-      Diff["Block alignment and diff"]
-      Mat{"Any chunk score >= 0.45?"}
+  subgraph API["FastAPI on Render free tier, Frankfurt (Docker)"]
+    Edge["Request guards<br/>CORS, 64 KiB body cap, per-IP rate limit,<br/>BYOK key stripped before logging"]
+    Orch["Orchestrator and state machine<br/>illegal transition = HTTP 409"]
+
+    subgraph Ingest["Ingest: 0 tokens"]
+      Demo["Demo fixtures<br/>3 scenarios on .example domains"]
+      Live["Live fetch<br/>URL guard: SSRF check per hop, IP pinning, denylists<br/>robots.txt (RFC 9309), 1 request per URL, no cookies"]
+      Paste["Pasted HTML or text<br/>200 KB per field"]
+      Extract["Extractor and PII scrubber<br/>emails, phones, handles, testimonials"]
     end
-    subgraph LLMLayer["Free-tier LLM layer"]
-      Router["LLM Router: retry, breaker, fallback"]
-      Ver1["Pydantic validation and citation verifier"]
-      Ver2["Synthesis validators: coverage, stance, numbers"]
-      Tmpl["Template synthesizer (0 tokens)"]
+
+    subgraph DiffEngine["Diff engine: 0 tokens"]
+      Diff["Normalize, mask noise,<br/>align blocks, score materiality"]
+      Mat{"Any chunk<br/>score >= 0.45?"}
     end
-    Gate["Gate enforcer (409 until decided)"]
-    Audit["Hash-chained audit log"]
-    Tele["Telemetry and token counter"]
-    DB[("SQLite, ephemeral, 7-day TTL")]
+
+    subgraph LLMLayer["LLM layer"]
+      Router["LLM router<br/>retry, repair re-prompt, circuit breaker,<br/>shared quota, demo 429 toggle"]
+      Providers["External free model APIs, tried in order<br/>1. Groq gpt-oss-120b<br/>2. AI Studio gemini-3.1-flash-lite<br/>3. AI Studio gemini-3.5-flash-lite<br/>4. Groq qwen3-32b<br/>5. OpenRouter :free (optional key)<br/>6. Ollama (self-host only)"]
+      Replay["Recorded Call 1<br/>demo scenarios only"]
+      Verify["Citation verifier<br/>exact quotes, provenance from code,<br/>evidence strength"]
+      SynVal["Synthesis validators<br/>coverage, stance, numbers"]
+      Tmpl["Template synthesizer<br/>0 tokens"]
+    end
+
+    GateAPI["Gate enforcer<br/>synthesize = 409 until every<br/>signal has a valid decision"]
+    Audit["Audit log<br/>append-only SHA-256 hash chain"]
+    Tele["Telemetry<br/>tiktoken counts, tokens saved"]
+    DB[("SQLite, ephemeral<br/>7-day TTL, hourly purge")]
   end
 
-  subgraph Providers["Free model endpoints"]
-    P1["Groq free: openai/gpt-oss-120b"]
-    P2["AI Studio free: gemini-3.1-flash-lite"]
-    P3["AI Studio free: gemini-3.5-flash-lite"]
-    P4["Groq free: qwen/qwen3-32b"]
-    P5["OpenRouter :free (optional key)"]
-    P6["Ollama local (self-host only)"]
-    RP["Cached Demo Replay fixtures"]
-  end
+  Setup -->|"POST /api/runs"| Edge
+  Gate ==>|"gut call, decisions, submit"| Edge
+  Outputs -->|"draft reviews"| Edge
+  BYOK -.->|"BYOK headers"| Edge
+  Edge --> Orch
+  Edge --> GateAPI
 
-  S0 -->|"POST /api/runs"| Orch
-  Orch --> Guard --> Robots --> Fetch --> Extract --> PII --> Noise --> Diff --> Mat
-  Mat -->|"No: short-circuit"| Audit
-  Mat -->|"Yes: diff chunks only"| Router
-  Router --> P1
-  Router -.->|"429, timeout, bad JSON"| P2
-  Router -.-> P3
-  Router -.-> P4
-  Router -.-> P5
-  Router -.-> P6
-  Router -.->|"all exhausted, demo mode"| RP
-  Router --> Ver1 --> Gate
-  Gate -->|"S2 decisions"| S2
-  S2 -->|"POST /decisions"| Gate
-  Gate -->|"approved signals, stances, rationale"| Router
-  Router --> Ver2
+  Orch -->|"demo"| Demo
+  Orch -->|"live URL"| Live
+  Orch -->|"paste"| Paste
+  Live --> Extract
+  Paste --> Extract
+  Extract --> Diff
+  Demo -->|"synthetic, no PII"| Diff
+  Diff --> Mat
+
+  Mat -->|"No: NO_MATERIAL_CHANGE,<br/>0 LLM calls"| Audit
+  Mat -->|"Yes: Call 1,<br/>changed chunks only"| Router
+
+  Router <-->|"next model on 429,<br/>timeout or bad JSON"| Providers
+  Router -.->|"replay mode, or all<br/>exhausted in demo"| Replay
+  Router --> Verify
+  Replay --> Verify
+  Verify -->|"signals"| GateAPI
+
+  GateAPI ==>|"Call 2: approved signals,<br/>stances, rationale only"| Router
+  Router --> SynVal
   Router -.->|"all exhausted"| Tmpl
-  Ver2 --> Audit
-  Tmpl --> Audit
-  Audit --> S3
-  Audit --> S4
+  SynVal -.->|"fill missing entries"| Tmpl
+  SynVal -->|"DRAFT outputs"| DB
+  Tmpl -->|"DRAFT outputs"| DB
+
+  Orch --> Audit
+  GateAPI -->|"decisions, draft reviews"| Audit
+  Router --> Tele --> DB
+  Audit --> DB
   Orch --- DB
-  Audit --- DB
-  Tele --- Meter
-  BYOK -.->|"X-RivalDiff-BYOK headers"| Router
+  DB -->|"run JSON: state, signals, drafts,<br/>telemetry, audit export"| Client
 ```
 
 ### 2.2 Component responsibilities
