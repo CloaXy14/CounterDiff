@@ -1443,7 +1443,7 @@ Aggregated over the benchmark runs and demo rehearsals: the gut→final change r
 
 ```markdown
 ## Test RivalDiff in 60 seconds (free, no sign-up)
-1. Open https://rivaldiff.vercel.app (the first load may take ~45 s while the free server wakes up;
+1. Open https://rivaldiff-alpha.vercel.app (the first load may take ~45 s while the free server wakes up;
    click "Replay mode" to start instantly).
 2. Click "▶ S1 Pricing tier overhaul". Watch the 0-token diff, then the AI read.
 3. At the Strategic Stance Gate, record your gut call, reveal the AI read, then choose a verdict,
