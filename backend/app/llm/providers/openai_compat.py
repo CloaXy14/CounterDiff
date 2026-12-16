@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import time
 from typing import Any
 
@@ -30,6 +31,15 @@ def _parse_retry_after(headers: httpx.Headers) -> float | None:
         return None
 
 
+_DURATION_TOKEN_RE = re.compile(r"(\d+(?:\.\d+)?)(ms|h|m|s)")
+_DURATION_MULTIPLIERS = {
+    "ms": 0.001,
+    "s": 1.0,
+    "m": 60.0,
+    "h": 3600.0,
+}
+
+
 def _parse_remaining_tokens(headers: httpx.Headers) -> int | None:
     raw = headers.get("x-ratelimit-remaining-tokens")
     if not raw:
@@ -38,6 +48,25 @@ def _parse_remaining_tokens(headers: httpx.Headers) -> int | None:
         return int(raw.strip())
     except ValueError:
         return None
+
+
+def _parse_duration_seconds(raw: str | None) -> float | None:
+    """Parse Go-style rate-limit duration strings (e.g. '585ms', '1m2.5s') into seconds."""
+    if not raw:
+        return None
+    text = raw.strip().lower()
+    if not text:
+        return None
+    pos = 0
+    total = 0.0
+    for match in _DURATION_TOKEN_RE.finditer(text):
+        if match.start() != pos:
+            return None
+        total += float(match.group(1)) * _DURATION_MULTIPLIERS[match.group(2)]
+        pos = match.end()
+    if pos != len(text):
+        return None
+    return max(0.0, total)
 
 
 class OpenAICompatAdapter:
@@ -146,4 +175,7 @@ class OpenAICompatAdapter:
             http_status=resp.status_code,
             latency_ms=latency_ms,
             remaining_tokens=_parse_remaining_tokens(resp.headers),
+            reset_tokens_seconds=_parse_duration_seconds(
+                resp.headers.get("x-ratelimit-reset-tokens")
+            ),
         )

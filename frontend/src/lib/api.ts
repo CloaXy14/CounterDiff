@@ -1,5 +1,4 @@
 import { useQuery, type UseQueryResult } from "@tanstack/react-query";
-import type { z } from "zod";
 import {
   AuditLogSchema,
   CreateRunResponseSchema,
@@ -239,8 +238,22 @@ function buildRequestHeaders(
   return headers;
 }
 
+interface SafeParseSchema<T> {
+  safeParse(data: unknown):
+    | { success: true; data: T }
+    | {
+        success: false;
+        error: {
+          issues: ReadonlyArray<{
+            path: ReadonlyArray<PropertyKey>;
+            message: string;
+          }>;
+        };
+      };
+}
+
 function parseWithSchema<T>(
-  schema: z.ZodType<T>,
+  schema: SafeParseSchema<T>,
   data: unknown,
   path: string,
 ): T {
@@ -261,7 +274,7 @@ function parseWithSchema<T>(
 
 async function requestJson<T>(
   path: string,
-  schema: z.ZodType<T>,
+  schema: SafeParseSchema<T>,
   init?: RequestInit,
 ): Promise<T> {
   const res = await fetch(buildUrl(path), init);

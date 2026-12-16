@@ -179,11 +179,13 @@ class SynthesisFallbackRequired(RuntimeError):
 
 
 class QuotaTracker:
-    """In-memory per-provider shared-quota guard (BYOK requests bypass)."""
+    """In-memory per-provider shared-quota guard with TPM window expiry (BYOK bypasses)."""
 
-    def __init__(self) -> None:
+    def __init__(self, clock: Callable[[], float] | None = None) -> None:
+        self._clock = clock or time.monotonic
         self._daily_requests: dict[str, int] = defaultdict(int)
-        self._remaining_tokens: dict[str, int] = {}
+        # provider_id -> (remaining_tokens, expires_at_monotonic)
+        self._remaining_tokens: dict[str, tuple[int, float]] = {}
 
     def would_exceed(
         self,
@@ -193,9 +195,13 @@ class QuotaTracker:
     ) -> bool:
         if provider.is_byok:
             return False
-        remaining = self._remaining_tokens.get(provider.id)
-        if remaining is not None and remaining < estimated_tokens:
-            return True
+        entry = self._remaining_tokens.get(provider.id)
+        if entry is not None:
+            remaining, expires_at = entry
+            if self._clock() >= expires_at:
+                del self._remaining_tokens[provider.id]
+            elif remaining < estimated_tokens:
+                return True
         if estimated_tokens > provider.limits.tpm:
             return True
         max_rpd = max(1, int(provider.limits.rpd * safety_ratio))
@@ -203,12 +209,18 @@ class QuotaTracker:
             return True
         return False
 
-    def record_response(self, provider: ResolvedProvider, remaining_tokens: int | None) -> None:
+    def record_response(
+        self,
+        provider: ResolvedProvider,
+        remaining_tokens: int | None,
+        reset_seconds: float | None = None,
+    ) -> None:
         if provider.is_byok:
             return
         self._daily_requests[provider.id] += 1
         if remaining_tokens is not None:
-            self._remaining_tokens[provider.id] = remaining_tokens
+            ttl = min(60.0, max(0.0, reset_seconds)) if reset_seconds is not None else 60.0
+            self._remaining_tokens[provider.id] = (remaining_tokens, self._clock() + ttl)
 
     def remaining_rpd_estimate(
         self,
@@ -241,7 +253,7 @@ class LLMRouter:
         self.registry = registry or load_registry(app_settings=self.settings)
         self.clock = clock or time.monotonic
         self.breaker = breaker or CircuitBreaker(clock=self.clock)
-        self.quota = quota or QuotaTracker()
+        self.quota = quota or QuotaTracker(clock=self.clock)
         self.http_client = http_client
         self.sleep_fn = sleep_fn or asyncio.sleep
 
@@ -408,7 +420,7 @@ class LLMRouter:
                     )
                     break
 
-                self.quota.record_response(prov, resp.remaining_tokens)
+                self.quota.record_response(prov, resp.remaining_tokens, resp.reset_tokens_seconds)
 
                 try:
                     raw_obj = extract_json_object(resp.text)

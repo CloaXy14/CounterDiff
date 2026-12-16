@@ -82,7 +82,7 @@ make dev
 
 | Variable | Purpose |
 |---|---|
-| `GROQ_API_KEY` | Free-tier Groq key for `openai/gpt-oss-120b` (primary) and `qwen/qwen3-32b` (fallback) |
+| `GROQ_API_KEY` | Free-tier Groq key for `openai/gpt-oss-120b` (primary) and `qwen/qwen3.8-27b` (fallback) |
 | `GEMINI_API_KEY` | Google AI Studio unpaid key for `gemini-3.1-flash-lite` and `gemini-3.5-flash-lite` |
 | `OPENROUTER_API_KEY` | Optional key for `:free` OpenRouter models (`meta-llama/llama-3.3-70b-instruct:free`) |
 | `OLLAMA_BASE_URL` | Optional local Ollama base URL (for example `http://localhost:11434`) for open-weight `qwen3:8b` |
@@ -244,7 +244,7 @@ RivalDiff/
 |---|---|---|
 | **Quickstart (All €0.00 Paths)** | [`docs/judge-quickstart.md`](docs/judge-quickstart.md) | Complete (live URL + Replay + BYOK + Docker) |
 | **Architecture Diagram** | [`docs/architecture.png`](docs/architecture.png) ([`.mmd`](docs/architecture.mmd), [`.svg`](docs/architecture.svg)) | Exported & verified against code |
-| **AI Disclosure Statement** | [`docs/ai-disclosure.md`](docs/ai-disclosure.md) | Model roster & dev AI complete; live median token run (`docs/ai-disclosure.generated.md`) pending |
+| **AI Disclosure Statement** | [`docs/ai-disclosure.md`](docs/ai-disclosure.md) · [`docs/ai-disclosure.generated.md`](docs/ai-disclosure.generated.md) | Complete (5-repeat live Groq token benchmark in [`token_stats.csv`](docs/benchmark/token_stats.csv)) |
 | **Human Judgment by Design** | [`docs/human-judgment.md`](docs/human-judgment.md) | Complete; participant metrics table awaiting timed trials |
 | **Responsible AI & GDPR** | [`docs/responsible-ai.md`](docs/responsible-ai.md) | Complete; one open team policy decision on Gemini EEA terms |
 | **Time-Saved Protocol & Report** | [`docs/benchmark/protocol.md`](docs/benchmark/protocol.md) | Protocol, consent, task cards & CSV schemas ready; `docs/time-saved-report.md` generated after participant trials |

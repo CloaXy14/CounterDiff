@@ -7,6 +7,7 @@ import {
   render,
   screen,
   waitFor,
+  within,
 } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -363,5 +364,96 @@ describe("Outputs, DraftCard & ColdStartBanner Gate 2 regressions", () => {
     expect(
       screen.queryByText(/Waking up free-tier backend/i),
     ).not.toBeInTheDocument();
+  });
+
+  it("disables Accept once a draft is accepted while keeping Edit, Reject, and other pending drafts enabled", async () => {
+    let runState = makeOutputsRunDetail({
+      state: "AWAITING_DRAFT_REVIEW",
+      drafts: [
+        makeDraft({ id: "draft_01", review_status: "pending" }),
+        makeDraft({
+          id: "draft_02",
+          signal_id: "sig_02",
+          review_status: "pending",
+        }),
+      ],
+    });
+
+    const putRequests: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = typeof input === "string" ? input : input.toString();
+        const method = init?.method ?? "GET";
+        if (url.endsWith("/api/runs/run_out_01") && method === "GET") {
+          return new Response(JSON.stringify(runState), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+        if (
+          url.endsWith("/api/runs/run_out_01/drafts/draft_01") &&
+          method === "PUT"
+        ) {
+          putRequests.push(url);
+          const acceptedDraft = {
+            ...runState.drafts[0],
+            review_status: "accepted" as const,
+            reviewed_at: "2026-12-09T10:02:00Z",
+          };
+          runState = {
+            ...runState,
+            drafts: [acceptedDraft, runState.drafts[1]],
+          };
+          return new Response(
+            JSON.stringify({
+              draft: acceptedDraft,
+              run_state: "AWAITING_DRAFT_REVIEW",
+              pending_drafts: 1,
+            }),
+            {
+              status: 200,
+              headers: { "Content-Type": "application/json" },
+            },
+          );
+        }
+        return new Response(JSON.stringify({ detail: "Not found" }), {
+          status: 404,
+          headers: { "Content-Type": "application/json" },
+        });
+      }),
+    );
+
+    renderOutputsPage("run_out_01");
+
+    await waitFor(() => {
+      expect(screen.getAllByRole("article")).toHaveLength(2);
+    });
+
+    const firstCardBefore = within(screen.getAllByRole("article")[0]);
+    fireEvent.click(firstCardBefore.getByRole("button", { name: /^Accept$/i }));
+
+    await waitFor(() => {
+      const cards = screen.getAllByRole("article");
+      const firstCard = within(cards[0]);
+      const acceptBtn = firstCard.getByRole("button", { name: /^Accept$/i });
+      expect(acceptBtn).toBeDisabled();
+      expect(acceptBtn).toHaveAttribute("aria-pressed", "true");
+    });
+
+    expect(putRequests).toHaveLength(1);
+
+    const cardsAfter = screen.getAllByRole("article");
+    const firstCardAfter = within(cardsAfter[0]);
+    const secondCardAfter = within(cardsAfter[1]);
+
+    // Clicking disabled Accept again must not trigger another PUT request.
+    fireEvent.click(firstCardAfter.getByRole("button", { name: /^Accept$/i }));
+    expect(putRequests).toHaveLength(1);
+
+    // Edit and Reject on draft_01, and Accept on still-pending draft_02, stay enabled.
+    expect(firstCardAfter.getByRole("button", { name: /^Edit$/i })).toBeEnabled();
+    expect(firstCardAfter.getByRole("button", { name: /^Reject$/i })).toBeEnabled();
+    expect(secondCardAfter.getByRole("button", { name: /^Accept$/i })).toBeEnabled();
   });
 });

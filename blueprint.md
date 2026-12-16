@@ -145,7 +145,7 @@ flowchart TB
 
     subgraph LLMLayer["LLM layer"]
       Router["LLM router<br/>retry, repair re-prompt, circuit breaker,<br/>shared quota, demo 429 toggle"]
-      Providers["External free model APIs, tried in order<br/>1. Groq gpt-oss-120b<br/>2. AI Studio gemini-3.1-flash-lite<br/>3. AI Studio gemini-3.5-flash-lite<br/>4. Groq qwen3-32b<br/>5. OpenRouter :free (optional key)<br/>6. Ollama (self-host only)"]
+      Providers["External free model APIs, tried in order<br/>1. Groq gpt-oss-120b<br/>2. AI Studio gemini-3.1-flash-lite<br/>3. AI Studio gemini-3.5-flash-lite<br/>4. Groq qwen3.8-27b<br/>5. OpenRouter :free (optional key)<br/>6. Ollama (self-host only)"]
       Replay["Recorded Call 1<br/>demo scenarios only"]
       Verify["Citation verifier<br/>exact quotes, provenance from code,<br/>evidence strength"]
       SynVal["Synthesis validators<br/>coverage, stance, numbers"]
@@ -742,14 +742,14 @@ providers:
     key_env: GEMINI_API_KEY
     params: {temperature: 0.2}
     json_mode: response_mime_type_json
-  - id: groq_qwen3_32b
+  - id: groq_qwen3_27b
     kind: openai_compat
     base_url: https://api.groq.com/openai/v1
-    model: qwen/qwen3-32b
+    model: qwen/qwen3.8-27b
     tier: free
     price_per_mtok_eur: 0
     key_env: GROQ_API_KEY
-    params: {temperature: 0.2, reasoning_effort: none, seed: 42}
+    params: {temperature: 0.2, seed: 42}
     json_mode: response_format_json_object
   - id: openrouter_free
     kind: openai_compat
@@ -769,11 +769,11 @@ providers:
     self_host_only: true                   # disabled when APP_ENV=production
 
 chains:
-  classify:   [groq_gpt_oss_120b, gemini_31_flash_lite, gemini_35_flash_lite, groq_qwen3_32b, openrouter_free, ollama_local]
-  synthesize: [groq_gpt_oss_120b, gemini_31_flash_lite, gemini_35_flash_lite, groq_qwen3_32b, openrouter_free, ollama_local]
+  classify:   [groq_gpt_oss_120b, gemini_31_flash_lite, gemini_35_flash_lite, groq_qwen3_27b, openrouter_free, ollama_local]
+  synthesize: [groq_gpt_oss_120b, gemini_31_flash_lite, gemini_35_flash_lite, groq_qwen3_27b, openrouter_free, ollama_local]
 ```
 
-Groq rate limits are counted per model, so `groq_qwen3_32b` is a real fallback when `gpt-oss-120b` hits its token-per-minute cap. Gemini sits second because it runs on separate infrastructure (protection against a Groq-wide outage).
+Groq rate limits are counted per model, so `groq_qwen3_27b` is a real fallback when `gpt-oss-120b` hits its token-per-minute cap. Gemini sits second because it runs on separate infrastructure (protection against a Groq-wide outage).
 
 > **Day-0 task:** free-tier quotas (RPM/TPM/RPD) change often. Google cut its free-tier quotas noticeably in late 2025. Copy the current numbers from the Groq console and the AI Studio rate-limit page into `llm_providers.yaml → limits:` and `docs/ai-disclosure.md`, with the date checked. The router reads them to pre-emptively skip providers (§5.4).
 
@@ -1921,7 +1921,7 @@ No accounts, no tracking or analytics cookies, no third-party scripts in the SPA
 | `openai/gpt-oss-120b` (open-weight) | Groq | Primary for Call #1 (classification) and Call #2 (synthesis) | Groq free tier | 0–2 | Measured median/p90 table from `measure_runs.py` (§8.5) |
 | `gemini-3.1-flash-lite` | Google AI Studio | Fallback #1 for Call #1 and Call #2 (best S1 grounding in Dec 2026 recordings) (replaces retired `gemini-2.5-flash`) | Free tier (unpaid) | 0 unless fallback | Same |
 | `gemini-3.5-flash-lite` | Google AI Studio | Fallback #2 for Call #1 and Call #2 (replaces retired `gemini-2.5-flash-lite`) | Free tier (unpaid) | 0 unless fallback | Same table, fallback runs |
-| `qwen/qwen3-32b` (open-weight) | Groq | Fallback #3 | Groq free tier | 0 unless fallback | Same |
+| `qwen/qwen3.8-27b` (open-weight) | Groq | Fallback #3 | Groq free tier | 0 unless fallback | Same |
 | `meta-llama/llama-3.3-70b-instruct:free` (open-weight) | OpenRouter | Optional fallback (off in production) | `:free` model | 0 | — |
 | `qwen3:8b` (open-weight) | Ollama (local) | Self-host option | Local, open-weight | 0–2 | Reported by Ollama usage |
 | — | — | Stages 1, 2, 4 and the verifier/validators | Deterministic Python | 0 | 0 |

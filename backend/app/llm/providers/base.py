@@ -31,6 +31,7 @@ class ProviderResponse(BaseModel):
     http_status: int = 200
     latency_ms: int = 0
     remaining_tokens: int | None = None
+    reset_tokens_seconds: float | None = None
 
 
 class ProviderError(Exception):

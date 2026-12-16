@@ -21,8 +21,8 @@ providers:
     limits:
       rpm: 30
       tpm: 8000
-      rpd: 1000
-      checked_at: unverified_default
+      rpd: 100
+      checked_at: "2026-12-16"
 
   - id: gemini_35_flash_lite
     kind: gemini
@@ -56,23 +56,22 @@ providers:
       rpd: 250
       checked_at: unverified_default
 
-  - id: groq_qwen3_32b
+  - id: groq_qwen3_27b
     kind: openai_compat
     base_url: https://api.groq.com/openai/v1
-    model: qwen/qwen3-32b
+    model: qwen/qwen3.8-27b
     tier: free
     price_per_mtok_eur: 0
     key_env: GROQ_API_KEY
     params:
       temperature: 0.2
-      reasoning_effort: none
       seed: 42
     json_mode: response_format_json_object
     limits:
-      rpm: 60
-      tpm: 6000
-      rpd: 1000
-      checked_at: unverified_default
+      rpm: 30
+      tpm: 8000
+      rpd: 100
+      checked_at: "2026-12-16"
 
   - id: openrouter_free
     kind: openai_compat
@@ -113,13 +112,13 @@ chains:
     - groq_gpt_oss_120b
     - gemini_31_flash_lite
     - gemini_35_flash_lite
-    - groq_qwen3_32b
+    - groq_qwen3_27b
     - openrouter_free
     - ollama_local
   synthesize:
     - groq_gpt_oss_120b
     - gemini_31_flash_lite
     - gemini_35_flash_lite
-    - groq_qwen3_32b
+    - groq_qwen3_27b
     - openrouter_free
     - ollama_local

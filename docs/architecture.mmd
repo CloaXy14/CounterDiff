@@ -35,7 +35,7 @@ flowchart TB
 
     subgraph LLMLayer["LLM layer"]
       Router["LLM router<br/>retry, repair re-prompt, circuit breaker,<br/>shared quota, demo 429 toggle"]
-      Providers["External free model APIs, tried in order<br/>1. Groq gpt-oss-120b<br/>2. AI Studio gemini-3.1-flash-lite<br/>3. AI Studio gemini-3.5-flash-lite<br/>4. Groq qwen3-32b<br/>5. OpenRouter :free (optional key)<br/>6. Ollama (self-host only)"]
+      Providers["External free model APIs, tried in order<br/>1. Groq gpt-oss-120b<br/>2. AI Studio gemini-3.1-flash-lite<br/>3. AI Studio gemini-3.5-flash-lite<br/>4. Groq qwen3.8-27b<br/>5. OpenRouter :free (optional key)<br/>6. Ollama (self-host only)"]
       Replay["Recorded Call 1<br/>demo scenarios only"]
       Verify["Citation verifier<br/>exact quotes, provenance from code,<br/>evidence strength"]
       SynVal["Synthesis validators<br/>coverage, stance, numbers"]

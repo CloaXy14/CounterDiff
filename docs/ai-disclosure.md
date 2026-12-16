@@ -6,21 +6,36 @@ No paid API, paid plan or credits are used at runtime; enforced by `test_free_on
 
 ## Runtime Models
 
-> **Benchmark status:** Live token medians, p90 values, fallback rates, and `% tokens saved` per scenario are **pending Phase 8 execution** of `scripts/measure_runs.py` (`make measure`). Until Phase 8 runs, expected bounds are governed by the Design Envelope below.
+> **Benchmark status:** Live 5-repeat telemetry executed on **2026-12-16** via `scripts/measure_runs.py` (`make measure` profile: `n=5` repeats × `S1`/`S2`/`S3`, `0` replayed attempts, `€0.00` runtime cost). Full auto-generated table: [`docs/ai-disclosure.generated.md`](ai-disclosure.generated.md) · CSV: [`docs/benchmark/token_stats.csv`](benchmark/token_stats.csv) / [`token_runs.csv`](benchmark/token_runs.csv).
 
 | Model | Provider | Role in RivalDiff | Plan | Calls per run | Tokens per run |
 |---|---|---|---|---|---|
-| `openai/gpt-oss-120b` (open-weight) | Groq | Primary for Call #1 (classification) and Call #2 (synthesis) | Groq free tier | 0–2 | Pending Phase 8 `measure_runs.py` (`§8.5`) |
-| `gemini-3.1-flash-lite` | Google AI Studio | Fallback #1 for Call #1 and Call #2 (best S1 grounding in Dec 2026 recordings) (replaces retired `gemini-2.5-flash`) | Free tier (unpaid) | 0 unless fallback | Pending Phase 8 `measure_runs.py` (fallback runs) |
-| `gemini-3.5-flash-lite` | Google AI Studio | Fallback #2 for Call #1 and Call #2 (replaces retired `gemini-2.5-flash-lite`) | Free tier (unpaid) | 0 unless fallback | Pending Phase 8 `measure_runs.py` (fallback runs) |
-| `qwen/qwen3-32b` (open-weight) | Groq | Fallback #3 | Groq free tier | 0 unless fallback | Pending Phase 8 `measure_runs.py` (fallback runs) |
+| `openai/gpt-oss-120b` (open-weight) | Groq | Primary for Call #1 (classification) and Call #2 (synthesis) | Groq free tier | 0–2 | Measured median: `3,169` prompt / `2,010` completion (`5,179` total) on `S1`; `3,758` prompt / `2,441` completion (`6,199` total) on `S2` |
+| `gemini-3.1-flash-lite` | Google AI Studio | Fallback #1 for Call #1 and Call #2 (best S1 grounding in Dec 2026 recordings) (replaces retired `gemini-2.5-flash`) | Free tier (unpaid) | 0 unless fallback | Recorded replay baseline: `2,275` in / `1,107` out on `S1` |
+| `gemini-3.5-flash-lite` | Google AI Studio | Fallback #2 for Call #1 and Call #2 (replaces retired `gemini-2.5-flash-lite`) | Free tier (unpaid) | 0 unless fallback | Recorded replay baseline: `2,936` in / `1,098` out on `S2` |
+| `qwen/qwen3.8-27b` (open-weight) | Groq | Fallback #3 (replaces retired/404 `qwen/qwen3-32b`) | Groq free tier | 0 unless fallback | `0` in `S2`; invoked on `S1` #5 Call 2 after `429` (`1,016` / `1,988` prompt on invalid JSON attempts) |
 | `meta-llama/llama-3.3-70b-instruct:free` (open-weight) | OpenRouter | Optional fallback (off in production) | `:free` model | 0 | — |
 | `qwen3:8b` (open-weight) | Ollama (local) | Self-host option | Local, open-weight | 0–2 | Reported by local Ollama usage |
 | — | — | Stages 1, 2, 4, citation verifier, synthesis validators, and template fallback | Deterministic Python | 0 | 0 |
 
+### Measured Live Token Usage (`2026-12-16`, `n=5` per scenario, €0.00)
+
+Source: [`docs/ai-disclosure.generated.md`](ai-disclosure.generated.md) (`GIT_SHA` = `9c5e6a4`, `0` replayed attempts, `1` run dropped to `0`-token `template_fallback` on `S1` #5 after a `429`):
+
+| Scenario | Call | n | Prompt tok (med / p90) | Completion tok (med / p90) | Reasoning tok (med / p90) | Attempts (med) | Fallback rate | Latency ms (med) | Calls/run (mean) | Saved vs clean / raw HTML (med %) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `s1` | `call1` | 5 | `2136` / `5102` | `1192` / `2215` | `383` / `468` | 1 | 0.2 | 3158 | — | — |
+| `s1` | `call2` | 5 | `1033` / `3004` | `815` / `1787` | `132` / `385` | 1 | 0.2 | 2527 | — | — |
+| `s1` | `run` | 5 | `3169` / `8106` | `2010` / `4002` | `513` / `761` | 2 | 0.2 | 5683 | `2.0` | **80.4% / 94.7%** |
+| `s2` | `call1` | 5 | `2720` / `2720` | `1860` / `1996` | `492` / `735` | 1 | 0.0 | 4818 | — | — |
+| `s2` | `call2` | 5 | `1038` / `1184` | `647` / `889` | `79` / `127` | 1 | 0.0 | 1905 | — | — |
+| `s2` | `run` | 5 | `3758` / `3904` | `2441` / `2885` | `619` / `814` | 2 | 0.0 | 6299 | `2.0` | **84.5% / 96.0%** |
+| `s3` | `run` | 5 | `0` / `0` | `0` / `0` | `0` / `0` | 0 | 0.0 | 0 | `0.0` | **100.0% / 100.0%** |
+
 ### Provider Free-Tier Limits Verification
 
-> **Status:** Pending human verification on Day 0 / Day 8 against live Groq, Google AI Studio, and OpenRouter provider consoles. Verified limits and data-use clauses will be recorded here with the check date before submission.
+- **Groq (`checked_at: 2026-12-16`):** Live response headers on `openai/gpt-oss-120b` and `qwen/qwen3.8-27b` verified `x-ratelimit-limit-requests: 100` (`100` RPD) and `x-ratelimit-limit-tokens: 8000` (`8,000` TPM), updated in `backend/app/config/llm_providers.yaml`. Active chat model list also showed `qwen/qwen3-32b` unavailable (`HTTP 404`), replaced by `qwen/qwen3.8-27b`.
+- **Google AI Studio & OpenRouter:** Console limits for `gemini-3.1-flash-lite` and `gemini-3.5-flash-lite` still remain to be verified against the AI Studio console (`checked_at: unverified_default`).
 
 ## Design Envelope (Hard Caps and Expected Ranges Before Measurement)
 
@@ -51,6 +66,7 @@ From `blueprint.md §8.6` (hard caps enforced in `backend/app/core/telemetry.py`
 | Antigravity Teamwork orchestrator and specialist subagents (Claude & Gemini models) | engineering team | Phase 6 live URL ingestion (`denylist.yaml`, `url_guard.py` SSRF & IP pinning, RFC 9309 `robots.py`, zero-cookie `fetcher.py` & bot-wall stop, `pii.py` redactor), stored/pasted baseline orchestration (`orchestrator.py`, `routes_runs.py`, `repo.py`), Phase 6 frontend states (`schemas.ts`, `Setup.tsx`, `Progress.tsx`, `Gate.tsx`) with Operate-mode UI polish, unit/integration tests (`test_url_guard_ssrf.py`, `test_robots_policy.py`, `test_pii_redaction.py`, `test_bot_wall.py`, `test_phase6_live_ingest.py`, `phase6.test.tsx`), and Phase 6 docs (`README.md`, `THIRD_PARTY.md`, `docs/ai-disclosure.md`) | Verified with `ruff`, `mypy --strict app/`, `pytest` (incl. `test_replay_prompt_hash.py` and `test_injection_fixture.py`), `npm run lint && npm run test && npm run build`, and placeholder/compliance checks |
 | Claude Code (Claude models) | engineering team | PRs #1–#13: CI/gitleaks/`npm audit` Node 22 upgrades, Gemini 3.1/3.5 Flash-Lite migration, S1/S2 replay recordings, E2E timing fixes, `BodySizeLimitMiddleware` + hourly TTL purge, Dependabot & PR template, Phase 8 scripts (`measure_runs.py`, `benchmark_report.py`) & benchmark kit, code-verified architecture diagram (`docs/architecture.{mmd,svg,png}`), `responsible-ai.md`, `human-judgment.md`, `devpost-page.md`, and F5/F15/F17/`0.9`-cap/cognitive-metrics implementation | Verified with GitHub Actions CI & E2E Smoke workflows, `gitleaks`, `npm audit`, `322` backend tests, `ruff`, `mypy --strict`, `31` Vitest tests, Playwright S1 replay verification, and independent code review |
 | Antigravity agent (Gemini models) | engineering team | Vercel Hobby deployment (`rivaldiff-alpha.vercel.app`, `dpl_3GiG1uipqhszBTqaiAoUZTPeaCLt`) and remaining Phase 8 written deliverables (`docs/demo-video-script.md`, `docs/fr/README.fr.md`, embedding `docs/architecture.png`, syncing `README.md`, `THIRD_PARTY.md`, `docs/judge-quickstart.md`, `docs/devpost-page.md`, and `blueprint.md §2.1`) | Verified live Vercel HTTP/CSP/bundle checks, markdown link & prose checks, `make lint`, and `pytest` Phase 5 & Phase 8 script suites |
+| Antigravity agent (Gemini models) | engineering team | Fixed `QuotaTracker` TPM window expiration (`router.py`, `openai_compat.py`, `base.py` + `test_quota_tracker.py`), replaced retired Groq `qwen/qwen3-32b` with verified `qwen/qwen3.8-27b` (`llm_providers.yaml`), ran live 5-repeat Groq telemetry (`scripts/measure_runs.py`), and wired measured numbers into `docs/ai-disclosure.md`, `docs/devpost-page.md`, and `README.md` | Verified with `ruff`, `mypy --strict app/` (`49` files), `37` pytest router/quota/policy/demo tests, `n=5` live Groq measurements (`0` replayed attempts), and zero-secret scan |
 
 ## Third-Party Code
 

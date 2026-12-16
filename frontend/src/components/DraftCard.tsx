@@ -86,6 +86,7 @@ export function DraftCard({
   const [editError, setEditError] = useState<string | null>(null);
 
   const isPending = draft.review_status === "pending";
+  const isAccepted = draft.review_status === "accepted";
   const statusStyle = REVIEW_BADGE_STYLES[draft.review_status];
 
   const getInitialEditText = (): string => {
@@ -130,7 +131,7 @@ export function DraftCard({
   };
 
   const handleAccept = async () => {
-    if (readOnly) {
+    if (readOnly || isAccepted || isSubmitting) {
       return;
     }
     setEditError(null);
@@ -408,7 +409,9 @@ export function DraftCard({
       <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3.5">
         <button
           type="button"
-          disabled={isSubmitting || readOnly}
+          disabled={isSubmitting || readOnly || isAccepted}
+          aria-pressed={isAccepted}
+          title={isAccepted ? "Draft already accepted" : undefined}
           onClick={() => {
             void handleAccept();
           }}

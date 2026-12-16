@@ -233,7 +233,7 @@ async def test_readyz_returns_configured_providers_with_zero_api_keys_leaked(
     assert by_id["groq_gpt_oss_120b"]["available"] is True
     assert by_id["gemini_31_flash_lite"]["available"] is True
     assert by_id["gemini_35_flash_lite"]["available"] is True
-    assert by_id["groq_qwen3_32b"]["available"] is True
+    assert by_id["groq_qwen3_27b"]["available"] is True
     assert by_id["openrouter_free"]["available"] is True
     assert body["open_circuits"] == {}
     assert body["shared_quota_remaining"]["groq_gpt_oss_120b"] > 0

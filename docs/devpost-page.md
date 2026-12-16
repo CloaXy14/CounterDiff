@@ -2,7 +2,7 @@
 
 Paste each section below into the matching Devpost field. Outline from [`blueprint.md`](../blueprint.md) §11.2.
 
-> **Before pasting**, replace every `TODO(team)` (search this file for `TODO`). Open items: video link, gate GIF, measured time-saved and token numbers (Day 8 and benchmark), the Gemini EEA decision, and team names. Then click every link from an incognito window (§11.1 "Done when").
+> **Before pasting**, replace every `TODO(team)` (search this file for `TODO`). Open items: video link, gate GIF, measured time-saved numbers (benchmark), the Gemini EEA decision, and team names. Then click every link from an incognito window (§11.1 "Done when").
 
 ---
 
@@ -62,8 +62,8 @@ Full report: [Time-Saved Report](https://github.com/CloaXy14/RivalDiff/blob/main
 ## Frugality
 
 - **0–2 AI calls per run.** A full run makes 2 calls; if the founder marks nothing as a threat, 1; if nothing material changed (scenario S3), **0 calls and 0 tokens**.
-- **Diff-only prompts.** Only changed chunks above the materiality threshold are sent, never whole pages. `TODO(team, Day 8): % tokens saved vs sending the clean / raw pages, per scenario, from docs/ai-disclosure.generated.md.`
-- **Hard caps per run:** 5,000 input tokens for Call #1, 4,000 for Call #2, 13,500 tokens in total. `TODO(team, Day 8): measured median tokens per run.`
+- **Diff-only prompts.** Only changed chunks above the materiality threshold are sent, never whole pages — cutting tokens vs clean text / raw HTML by **80.4% / 94.7%** on S1, **84.5% / 96.0%** on S2, and **100.0% / 100.0%** on S3 (measured `n=5` per scenario in [`docs/ai-disclosure.generated.md`](https://github.com/CloaXy14/RivalDiff/blob/main/docs/ai-disclosure.generated.md)).
+- **Hard caps per run:** 5,000 input tokens for Call #1, 4,000 for Call #2, 13,500 tokens in total. Measured live Groq medians (`openai/gpt-oss-120b`, `n=5`): **3,169 prompt / 2,010 completion** (`5,179` total) on S1, **3,758 prompt / 2,441 completion** (`6,199` total) on S2, and **0** on S3.
 - **€0.00 per run**, shown live in the Frugality Meter. No paid API, paid plan or credits are used at runtime.
 - **Bring your own free key** (kept in browser memory only), **Cached Replay**, or **fully local** with Ollama.
 
@@ -86,11 +86,11 @@ Full write-up: [Responsible AI](https://github.com/CloaXy14/RivalDiff/blob/main/
 | `openai/gpt-oss-120b` (open-weight) | Groq | Primary for both calls | Free tier |
 | `gemini-3.1-flash-lite` | Google AI Studio | Fallback #1 | Free tier |
 | `gemini-3.5-flash-lite` | Google AI Studio | Fallback #2 | Free tier |
-| `qwen/qwen3-32b` (open-weight) | Groq | Fallback #3 | Free tier |
+| `qwen/qwen3.8-27b` (open-weight) | Groq | Fallback #3 | Free tier |
 | `qwen3:8b` (open-weight) | Ollama (local) | Self-host option | Local |
 | — | Deterministic Python | Ingest, diff, verifier, gate, validators, template fallback | 0 tokens |
 
-`TODO(team, Day 8): calls and tokens per run from the measured table.` Development-time AI tools are listed in the full statement.
+Across `n=5` live repeats per scenario on Groq free tier (`€0.00`), runs averaged **2.0 calls/run** on S1 (`5,179` median total tokens) and S2 (`6,199` median total tokens), and **0.0 calls / 0 tokens** on S3. Development-time AI tools are listed in the full statement.
 
 Full statement: [AI Disclosure](https://github.com/CloaXy14/RivalDiff/blob/main/docs/ai-disclosure.md)
 
