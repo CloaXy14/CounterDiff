@@ -176,7 +176,7 @@ cd backend && uv run pytest tests/unit/test_replay_prompt_hash.py && cd ..
 | **R1.4** | Zero committed or logged secrets | Empty `.env.example`, `gitleaks` CI/pre-commit hooks, structlog secret redaction, and browser-memory-only BYOK keys | [`.env.example`](.env.example), [`redaction.py`](backend/app/core/redaction.py), [`byok.ts`](frontend/src/lib/byok.ts), [`test_redaction.py`](backend/tests/unit/test_redaction.py), [`byok.test.tsx`](frontend/src/tests/byok.test.tsx) |
 | **R2.1 & R2.2** | Mandatory human checkpoint + verbatim reasoning/citations | Hard server-side pause (`HTTP 409` before gate completion), blind-first gut capture, counter-interpretations, deterministic quote verifier, and unverified-quote gating | [`state_machine.py`](backend/app/core/state_machine.py), [`verifier.py`](backend/app/llm/verifier.py), [`Gate.tsx`](frontend/src/pages/Gate.tsx), [`test_gate_enforcement.py`](backend/tests/integration/test_gate_enforcement.py), [`gate.test.tsx`](frontend/src/tests/gate.test.tsx) |
 | **R3.1–R3.3** | GDPR, public B2B pages, `robots.txt`, synthetic fixtures | Synthetic `.example` fixtures shipped in repo; live and pasted runs enforce `denylist.yaml`, hop-by-hop SSRF IP pinning (`url_guard.py`), RFC 9309 `robots.py`, zero-cookie `fetcher.py`, and pre-storage PII redaction (`pii.py`) | [`demo/scenarios/`](demo/scenarios), [`denylist.yaml`](backend/app/config/denylist.yaml), [`url_guard.py`](backend/app/ingest/url_guard.py), [`robots.py`](backend/app/ingest/robots.py), [`fetcher.py`](backend/app/ingest/fetcher.py), [`pii.py`](backend/app/ingest/pii.py) |
-| **R4.1 & R4.2** | Higher-ed 18+ team (2–4 students), built in window, third-party credits | Team roster + 18+ confirmation below; template and open-source licenses cataloged | [`#team`](#team), [`THIRD_PARTY.md`](THIRD_PARTY.md) |
+| **R4.1 & R4.2** | Higher-ed 18+ team (2–4 students), built in window, third-party credits | Eligibility confirmed on Devpost; template and open-source licenses cataloged | [`docs/devpost-page.md`](docs/devpost-page.md), [`THIRD_PARTY.md`](THIRD_PARTY.md) |
 
 ---
 
@@ -262,21 +262,6 @@ All pre-existing open-source code, templates, and tools used in RivalDiff are ca
 - **E2E & Container Stack ([`e2e/package.json`](e2e/package.json), [`docker-compose.yml`](docker-compose.yml)):** `@playwright/test` (Apache-2.0), base container images `python:3.12-slim` (Debian / PSF), `node:22-alpine` (MIT / Alpine), `nginx:1.27-alpine` (BSD-2-Clause), `ghcr.io/astral-sh/uv` (MIT / Apache-2.0), and optional `ollama/ollama` (MIT).
 - **Standards & Tooling:** RFC 9309 (Robots Exclusion Protocol), RFC 2606 (Reserved `.example` DNS domains), `gitleaks` (MIT), `pre-commit` (MIT), and `@mermaid-js/mermaid-cli` (MIT).
 - **AI Assistance Disclosure:** All development-time AI assistants and runtime free-tier/open-weight models are listed in [`docs/ai-disclosure.md`](docs/ai-disclosure.md).
-
----
-
-## Team
-
-Built for the **AI Agents for Founders Challenge — HETIC 2026** (submission window: **Nov 16 – Dec 18, 2026**, deadline **Dec 18, 2026 at 17:00 CET**).
-
-**Eligibility confirmation:** All team members are higher-education students aged **18+** enrolled in the 2026–2027 academic year, collaborating in a 2–4 person team. All source code, synthetic fixtures, and documentation were authored within the official hackathon window, with pre-existing open-source libraries declared in [`THIRD_PARTY.md`](THIRD_PARTY.md).
-
-| Role | Primary Ownership (`blueprint.md §12.1`) | Member / Institution |
-|---|---|---|
-| **Member A — Lead Architect / DevOps** | FastAPI skeleton, SSRF/robots/fetcher, CI/CD, Docker, Render & Vercel deploys, live URL E2E | Higher-ed student (18+), HETIC Paris — complete with legal name before final Devpost freeze |
-| **Member B — Backend Diff & LLM Engineer** | HTML extractor, 0-token structural diff & golden suite, free-tier LLM router, citation verifier, telemetry | Higher-ed student (18+), HETIC Paris — complete with legal name before final Devpost freeze |
-| **Member C — Frontend & Gate UX Engineer** | 4-screen React SPA, Frugality Meter, blind-first Strategic Stance Gate, accessibility, demo video capture | Higher-ed student (18+), HETIC Paris — complete with legal name before final Devpost freeze |
-| **Member D — QA, Eval & Docs Lead** | Scenario HTML fixtures, injection/golden QA, timed user study, architecture diagram, Devpost deliverables | Higher-ed student (18+), HETIC Paris — complete with legal name before final Devpost freeze |
 
 ---
 
