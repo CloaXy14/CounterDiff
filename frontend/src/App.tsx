@@ -138,7 +138,7 @@ export function AppRoutes() {
           <span>
             CounterDiff · MIT License ·{" "}
             <a
-              href="https://github.com/CloaXy14/RivalDiff/blob/main/docs/responsible-ai.md#privacy-notice"
+              href="https://github.com/CloaXy14/CounterDiff/blob/main/docs/responsible-ai.md#privacy-notice"
               target="_blank"
               rel="noopener noreferrer"
               className="underline hover:text-slate-900"

@@ -30,7 +30,7 @@ CounterDiff runs a 5-stage pipeline. Stages 1–2 are plain Python and cost 0 to
 
 ## How we built it
 
-![CounterDiff architecture](https://raw.githubusercontent.com/CloaXy14/RivalDiff/main/docs/architecture.png)
+![CounterDiff architecture](https://raw.githubusercontent.com/CloaXy14/CounterDiff/main/docs/architecture.png)
 
 - **Deterministic first, AI last.** Fetching, extraction, PII scrubbing, diffing, materiality, quote verification, provenance, token counting, the gate and the audit log are plain Python. Classification and drafting are the only jobs given to an AI model.
 - **The AI never authors provenance.** Source URLs, section labels, snapshot hashes and quotes come from the diff, not from model output.
@@ -47,7 +47,7 @@ The gate is in the middle of the workflow, after the AI has read the evidence an
 - **Decisions change the output.** Only Material Threats reach the second AI call; the founder's stance changes the talk track, and their rationale is printed on every card ("Because you decided: …"). "Needs more evidence" produces a checklist instead of copy.
 - **Measured, not optimized.** Gut→final change rate, overrides, unverified-quote overrides and time per signal are logged per run.
 
-Full write-up: [Human Judgment](https://github.com/CloaXy14/RivalDiff/blob/main/docs/human-judgment.md)
+Full write-up: [Human Judgment](https://github.com/CloaXy14/CounterDiff/blob/main/docs/human-judgment.md)
 
 ## Time saved
 
@@ -55,14 +55,14 @@ Full write-up: [Human Judgment](https://github.com/CloaXy14/RivalDiff/blob/main/
 
 Time at the Stance Gate is deliberately not optimized: the report shows it separately.
 
-Full report: [Time-Saved Report](https://github.com/CloaXy14/RivalDiff/blob/main/docs/time-saved-report.md)
+Full report: [Time-Saved Report](https://github.com/CloaXy14/CounterDiff/blob/main/docs/time-saved-report.md)
 
 > The time-saved figures come from a small benchmark (3 participants, synthetic scenarios) and should be read as indicative.
 
 ## Frugality
 
 - **0–2 AI calls per run.** A full run makes 2 calls; if the founder marks nothing as a threat, 1; if nothing material changed (scenario S3), **0 calls and 0 tokens**.
-- **Diff-only prompts.** Only changed chunks above the materiality threshold are sent, never whole pages — cutting tokens vs clean text / raw HTML by **80.4% / 94.7%** on S1, **84.5% / 96.0%** on S2, and **100.0% / 100.0%** on S3 (measured `n=5` per scenario in [`docs/ai-disclosure.generated.md`](https://github.com/CloaXy14/RivalDiff/blob/main/docs/ai-disclosure.generated.md)).
+- **Diff-only prompts.** Only changed chunks above the materiality threshold are sent, never whole pages — cutting tokens vs clean text / raw HTML by **80.4% / 94.7%** on S1, **84.5% / 96.0%** on S2, and **100.0% / 100.0%** on S3 (measured `n=5` per scenario in [`docs/ai-disclosure.generated.md`](https://github.com/CloaXy14/CounterDiff/blob/main/docs/ai-disclosure.generated.md)).
 - **Hard caps per run:** 5,000 input tokens for Call #1, 4,000 for Call #2, 13,500 tokens in total. Measured live Groq medians (`openai/gpt-oss-120b`, `n=5`): **3,169 prompt / 2,010 completion** (`5,179` total) on S1, **3,758 prompt / 2,441 completion** (`6,199` total) on S2, and **0** on S3.
 - **€0.00 per run**, shown live in the Frugality Meter. No paid API, paid plan or credits are used at runtime.
 - **Bring your own free key** (kept in browser memory only), **Cached Replay**, or **fully local** with Ollama.
@@ -77,7 +77,7 @@ Full report: [Time-Saved Report](https://github.com/CloaXy14/RivalDiff/blob/main
 
 > CounterDiff compares public web pages; it cannot see prices behind logins, in images or PDFs, or on pages that only render with JavaScript (paste mode covers those). It cannot tell an A/B test or a regional price from a permanent change with a single fetch, so it says so explicitly and asks you to decide. Its AI classifications come from free-tier models that make mistakes; every quote is checked against the source, but interpretations are opinions, and its self-reported confidence is not calibrated. Severity is relative to the positioning you enter. Copy suggestions are drafts that may need legal review before publication, especially if they name a competitor. The time-saved figures come from a small benchmark (3 participants, synthetic scenarios) and should be read as indicative.
 
-Full write-up: [Responsible AI](https://github.com/CloaXy14/RivalDiff/blob/main/docs/responsible-ai.md)
+Full write-up: [Responsible AI](https://github.com/CloaXy14/CounterDiff/blob/main/docs/responsible-ai.md)
 
 ## AI Disclosure
 
@@ -92,7 +92,7 @@ Full write-up: [Responsible AI](https://github.com/CloaXy14/RivalDiff/blob/main/
 
 Across `n=5` live repeats per scenario on Groq free tier (`€0.00`), runs averaged **2.0 calls/run** on S1 (`5,179` median total tokens) and S2 (`6,199` median total tokens), and **0.0 calls / 0 tokens** on S3. Development-time AI tools are listed in the full statement.
 
-Full statement: [AI Disclosure](https://github.com/CloaXy14/RivalDiff/blob/main/docs/ai-disclosure.md)
+Full statement: [AI Disclosure](https://github.com/CloaXy14/CounterDiff/blob/main/docs/ai-disclosure.md)
 
 ## Challenges we ran into
 
@@ -122,11 +122,11 @@ Full statement: [AI Disclosure](https://github.com/CloaXy14/RivalDiff/blob/main/
 
 ## Try it out
 
-- **Live demo:** https://rivaldiff-alpha.vercel.app (backend: https://rivaldiff.onrender.com; first load may take ~45 s while the free server wakes up)
+- **Live demo:** https://counterdiff.vercel.app (backend: https://rivaldiff.onrender.com; first load may take ~45 s while the free server wakes up)
 - **Demo video:** `TODO(team): YouTube link`
-- **Code:** https://github.com/CloaXy14/RivalDiff
-- **Judge quickstart (all paths €0):** https://github.com/CloaXy14/RivalDiff/blob/main/docs/judge-quickstart.md
-- **French documentation (EN summary):** https://github.com/CloaXy14/RivalDiff/blob/main/docs/fr/README.fr.md
+- **Code:** https://github.com/CloaXy14/CounterDiff
+- **Judge quickstart (all paths €0):** https://github.com/CloaXy14/CounterDiff/blob/main/docs/judge-quickstart.md
+- **French documentation (EN summary):** https://github.com/CloaXy14/CounterDiff/blob/main/docs/fr/README.fr.md
 
 ## Built with
 

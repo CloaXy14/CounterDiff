@@ -30,7 +30,7 @@ Every statement below describes the code as built (checked against `main` on 202
 
 **Your API key.** If you use "bring your own key", the key stays in your browser's memory, is sent only as a request header, is removed from the request before anything is logged, and is never stored or exported.
 
-**Contact.** Open an issue on the [GitHub repository](https://github.com/CloaXy14/RivalDiff/issues).
+**Contact.** Open an issue on the [GitHub repository](https://github.com/CloaXy14/CounterDiff/issues).
 
 ## Data inventory
 
@@ -59,7 +59,7 @@ Every statement below describes the code as built (checked against `main` on 202
 
 ## Crawling policy
 
-- **User agent:** `RivalDiffBot/1.0 (+https://github.com/CloaXy14/RivalDiff#crawling-policy)`. We never pretend to be a browser.
+- **User agent:** `RivalDiffBot/1.0 (+https://github.com/CloaXy14/CounterDiff#crawling-policy)`. We never pretend to be a browser.
 - **robots.txt (RFC 9309):** checked before every fetch. A 4xx response means allowed; a 5xx or network error means the whole site is treated as disallowed. Up to 5 redirects are followed for robots.txt.
 - **Volume:** one request per URL per run, at least 1 second between requests to the same host, at most 3 URLs per run, at most 6 live runs per IP per hour.
 - **Bot walls:** a 403, 429 or 503 response with challenge markers (for example a CAPTCHA page) stops the fetch. We never retry or bypass it; the founder is offered paste mode instead.

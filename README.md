@@ -12,7 +12,7 @@ Python strips boilerplate, scrubs incidental contact strings, aligns content blo
 
 See the standalone judge guide in [`docs/judge-quickstart.md`](docs/judge-quickstart.md) (all paths run at `€0.00`).
 
-1. Open the live demo at **https://rivaldiff-alpha.vercel.app** (FastAPI backend: `https://rivaldiff.onrender.com`; if the free Render server is waking from sleep, click **Replay mode** when ready), or start the full stack locally with `docker compose up --build` (or `make dev`) at `http://localhost:5173`.
+1. Open the live demo at **https://counterdiff.vercel.app** (FastAPI backend: `https://rivaldiff.onrender.com`; if the free Render server is waking from sleep, click **Replay mode** when ready), or start the full stack locally with `docker compose up --build` (or `make dev`) at `http://localhost:5173`.
 2. Click **`▶ S1` (`Checkwise pricing page`)** on the setup screen. Watch the deterministic ingest and structural diff finish at `0` tokens, then watch free-tier signal extraction populate verified quotes in the persistent **Frugality Meter**.
 3. At the **Strategic Stance Gate**, log your blind gut verdict first (`1`, `2`, or `3` keys work), reveal the AI classification next to the amber *"Why you might ignore this"* counter-interpretation, verify the server gate (premature `POST /api/runs/{id}/synthesize` returns HTTP `409 Conflict`), and submit a final verdict, strategic stance, and one-sentence founder rationale for each signal.
 4. Inspect the stance-conditioned battlecard and landing-page copy drafts (every draft keeps a `DRAFT` watermark until you accept, edit, or reject it individually) and export `audit.json`, `audit.md`, or `battlecard.md`.
@@ -24,7 +24,7 @@ See the standalone judge guide in [`docs/judge-quickstart.md`](docs/judge-quicks
 
 | Mode | Setup for a judge | Keys required | What runs |
 |---|---|---|---|
-| **A. 1-Click Synthetic Demo (`S1`–`S3`)** | Open **https://rivaldiff-alpha.vercel.app** (or run `docker compose up --build` / `make dev`), click **`▶ S1`**, **`▶ S2`**, or **`▶ S3`** | None for `S3` or template/manual gate; server keys (or `.env`) for live AI calls | Deterministic ingest + diff (`0` tokens), Call #1 free-tier classification when keys exist, live blind-first gate, and stance-conditioned synthesis |
+| **A. 1-Click Synthetic Demo (`S1`–`S3`)** | Open **https://counterdiff.vercel.app** (or run `docker compose up --build` / `make dev`), click **`▶ S1`**, **`▶ S2`**, or **`▶ S3`** | None for `S3` or template/manual gate; server keys (or `.env`) for live AI calls | Deterministic ingest + diff (`0` tokens), Call #1 free-tier classification when keys exist, live blind-first gate, and stance-conditioned synthesis |
 | **B. Bring Your Own Free Key (BYOK)** | Click **Add free API key** in the top bar, pick Groq, Google Gemini, or OpenRouter (`:free`), paste a free key | Your own free-tier key | Sent per request via `X-RivalDiff-BYOK-Provider` and `X-RivalDiff-BYOK-Key` headers; stored in browser tab memory only (`React` context, zero `localStorage`/`sessionStorage`/cookies) and stripped from ASGI request logs |
 | **C. Cached Replay & Template Fallback** | Tick **Run in Cached Replay mode** on Setup (or triggered automatically when free quotas are exhausted) | None | Deterministic diff + frozen `replay_call1.json` fixtures re-verified against `classify_v1` + `0`-token Jinja2 template synthesizer ([`template_synth.py`](backend/app/llm/template_synth.py)) so the gate and exports always remain runnable at €0.00 |
 | **D. Local Open-Weight Models (Ollama)** | Run `docker compose --profile ollama up`, pull `qwen3:8b`, and set `OLLAMA_BASE_URL=http://ollama:11434` (or `http://localhost:11434` with `make dev`) | None | Fully local open-weight inference (`qwen3:8b`) so founder positioning and competitor diffs stay on your machine |
@@ -74,7 +74,7 @@ make dev
 - **Backend API & OpenAPI Docs:** `http://localhost:8000` and `http://localhost:8000/docs`
 - **Health & Readiness:** `GET /healthz` and `GET /readyz`
 
-> **Live €0.00 hosting:** The SPA is deployed on Vercel Hobby at **https://rivaldiff-alpha.vercel.app** ([`vercel.json`](vercel.json)) and the API runs on Render Frankfurt free tier at `https://rivaldiff.onrender.com` ([`render.yaml`](render.yaml)). Linking optional extra secrets (`GROQ_API_KEY`, `CORS_ALLOWED_ORIGINS`, `GIT_SHA`) stays inside the hosting dashboards.
+> **Live €0.00 hosting:** The SPA is deployed on Vercel Hobby at **https://counterdiff.vercel.app** ([`vercel.json`](vercel.json)) and the API runs on Render Frankfurt free tier at `https://rivaldiff.onrender.com` ([`render.yaml`](render.yaml)). Linking optional extra secrets (`GROQ_API_KEY`, `CORS_ALLOWED_ORIGINS`, `GIT_SHA`) stays inside the hosting dashboards.
 
 ### Environment Variables
 
@@ -184,7 +184,7 @@ cd backend && uv run pytest tests/unit/test_replay_prompt_hash.py && cd ..
 
 CounterDiff only inspects public B2B product, pricing, positioning, and changelog pages at a founder's explicit request. For live public URL fetching, CounterDiff operates under these hard bounds:
 
-- **Honest identification:** Identifies itself as `RivalDiffBot/1.0 (+https://github.com/CloaXy14/RivalDiff#crawling-policy)` and never spoofs browser User-Agent strings.
+- **Honest identification:** Identifies itself as `RivalDiffBot/1.0 (+https://github.com/CloaXy14/CounterDiff#crawling-policy)` and never spoofs browser User-Agent strings.
 - **RFC 9309 `robots.txt` compliance:** Checks `https://<host>/robots.txt` before every fetch (`4xx` permits fetching per RFC 9309; `5xx`, timeouts, or `Disallow` rules block the URL and offer manual text paste instead).
 - **Minimal request footprint:** At most `1` HTTP `GET` per URL per run, at least `1` second between requests to the same host, maximum `3` URLs per run, `2 MB` max body, and IP rate limits enforced by `slowapi`.
 - **No private data, cookies, or bot-wall bypass:** Sends no `Cookie` headers, never logs into private accounts, stops immediately without retrying when HTTP `403`/`429`/`503` challenge markers appear, blocks social/personal-profile domains (`linkedin.com`, `/team`, `/careers`, `/author/`), and scrubs incidental email/phone/handle strings before storage or LLM prompts.
@@ -201,7 +201,7 @@ Disallow: /
 ## Repository Structure
 
 ```text
-RivalDiff/
+CounterDiff/
 ├── .github/workflows/      # ci.yml (lint/type/test/gitleaks/audit) & e2e.yml (Playwright smoke on main)
 ├── backend/
 │   ├── Dockerfile          # Python 3.12-slim non-root container for API / Render free tier
