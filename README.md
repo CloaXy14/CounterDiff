@@ -12,7 +12,7 @@ Python strips boilerplate, scrubs incidental contact strings, aligns content blo
 
 See the standalone judge guide in [`docs/judge-quickstart.md`](docs/judge-quickstart.md) (all paths run at `€0.00`).
 
-1. Open the live demo at **https://counterdiff.vercel.app** (FastAPI backend: `https://rivaldiff.onrender.com`; if the free Render server is waking from sleep, click **Replay mode** when ready), or start the full stack locally with `docker compose up --build` (or `make dev`) at `http://localhost:5173`.
+1. Open the live demo at **https://counterdiff.vercel.app** (FastAPI backend: `https://counterdiff.onrender.com`; if the free Render server is waking from sleep, click **Replay mode** when ready), or start the full stack locally with `docker compose up --build` (or `make dev`) at `http://localhost:5173`.
 2. Click **`▶ S1` (`Checkwise pricing page`)** on the setup screen. Watch the deterministic ingest and structural diff finish at `0` tokens, then watch free-tier signal extraction populate verified quotes in the persistent **Frugality Meter**.
 3. At the **Strategic Stance Gate**, log your blind gut verdict first (`1`, `2`, or `3` keys work), reveal the AI classification next to the amber *"Why you might ignore this"* counter-interpretation, verify the server gate (premature `POST /api/runs/{id}/synthesize` returns HTTP `409 Conflict`), and submit a final verdict, strategic stance, and one-sentence founder rationale for each signal.
 4. Inspect the stance-conditioned battlecard and landing-page copy drafts (every draft keeps a `DRAFT` watermark until you accept, edit, or reject it individually) and export `audit.json`, `audit.md`, or `battlecard.md`.
@@ -74,7 +74,7 @@ make dev
 - **Backend API & OpenAPI Docs:** `http://localhost:8000` and `http://localhost:8000/docs`
 - **Health & Readiness:** `GET /healthz` and `GET /readyz`
 
-> **Live €0.00 hosting:** The SPA is deployed on Vercel Hobby at **https://counterdiff.vercel.app** ([`vercel.json`](vercel.json)) and the API runs on Render Frankfurt free tier at `https://rivaldiff.onrender.com` ([`render.yaml`](render.yaml)). Linking optional extra secrets (`GROQ_API_KEY`, `CORS_ALLOWED_ORIGINS`, `GIT_SHA`) stays inside the hosting dashboards.
+> **Live €0.00 hosting:** The SPA is deployed on Vercel Hobby at **https://counterdiff.vercel.app** ([`vercel.json`](vercel.json)) and the API runs on Render Frankfurt free tier at `https://counterdiff.onrender.com` ([`render.yaml`](render.yaml)). Linking optional extra secrets (`GROQ_API_KEY`, `CORS_ALLOWED_ORIGINS`, `GIT_SHA`) stays inside the hosting dashboards.
 
 ### Environment Variables
 

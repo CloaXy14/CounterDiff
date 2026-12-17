@@ -122,7 +122,7 @@ Full statement: [AI Disclosure](https://github.com/CloaXy14/CounterDiff/blob/mai
 
 ## Try it out
 
-- **Live demo:** https://counterdiff.vercel.app (backend: https://rivaldiff.onrender.com; first load may take ~45 s while the free server wakes up)
+- **Live demo:** https://counterdiff.vercel.app (backend: https://counterdiff.onrender.com; first load may take ~45 s while the free server wakes up)
 - **Demo video:** `TODO(team): YouTube link`
 - **Code:** https://github.com/CloaXy14/CounterDiff
 - **Judge quickstart (all paths €0):** https://github.com/CloaXy14/CounterDiff/blob/main/docs/judge-quickstart.md

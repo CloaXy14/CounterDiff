@@ -4,7 +4,7 @@
 
 **CounterDiff** is a deterministic-first competitor positioning and pricing watchdog built for the **AI Agents for Founders Challenge — HETIC 2026** (Devpost).
 
-- **Live Demo (€0.00):** https://counterdiff.vercel.app (FastAPI backend on Render Frankfurt: `https://rivaldiff.onrender.com`)
+- **Live Demo (€0.00):** https://counterdiff.vercel.app (FastAPI backend on Render Frankfurt: `https://counterdiff.onrender.com`)
 - **Core Idea:** Stages 1–2 extract public B2B pages, redact personal contact data, filter boilerplate/noise, and score diffs in deterministic Python at **0 LLM tokens** (short-circuiting at zero tokens when no material change occurs). Only material chunks reach free-tier/open-weight models (`Groq` → `Google AI Studio` → `OpenRouter :free` → local `Ollama`), and execution strictly stops at a server-enforced **Strategic Stance Gate** (`HTTP 409 Conflict` if bypassed) before any battlecard or copy draft is synthesized.
 - **English Documentation:** [`README.md`](../../README.md) · [`docs/judge-quickstart.md`](../judge-quickstart.md) · [`docs/ai-disclosure.md`](../ai-disclosure.md) · [`docs/human-judgment.md`](../human-judgment.md) · [`docs/responsible-ai.md`](../responsible-ai.md) · [`docs/devpost-page.md`](../devpost-page.md)
 

@@ -6,7 +6,7 @@ CounterDiff is a deterministic-first competitor positioning and pricing watchdog
 
 ## Test CounterDiff in 60 Seconds
 
-1. **Open CounterDiff** at **https://counterdiff.vercel.app** (backed by `https://rivaldiff.onrender.com`), or locally at `http://localhost:5173` after running `docker compose up --build` or `make dev`.
+1. **Open CounterDiff** at **https://counterdiff.vercel.app** (backed by `https://counterdiff.onrender.com`), or locally at `http://localhost:5173` after running `docker compose up --build` or `make dev`.
    - On a cold free-tier Render instance, the top cold-start banner reads *"Waking up free-tier backend (~45 s on cold start)… Or try Replay mode once ready."* Wait for readiness or tick **Run in Cached Replay mode** on Setup to skip live provider latency.
 2. **Launch Scenario S1:** On the Setup screen (`/`), click **`▶ S1` (`Checkwise pricing page`)** to compare fictional product **Tallyflow** (€49/month flat pricing) against **Checkwise** (`https://checkwise.example/pricing`).
    - Watch Stage 1 (HTML extraction) and Stage 2 (noise masking + structural diff) complete at **0 LLM tokens**, suppressing footer years, cookie banners, and timestamps before only material diff chunks reach the free-tier LLM router.
@@ -44,8 +44,8 @@ CounterDiff is a deterministic-first competitor positioning and pricing watchdog
 ## Hosting & Live Replay Fixture Operations
 
 1. **Hosted Deployment Setup (Render + Vercel):**
-   - **Frontend SPA (Vercel Hobby):** Deployed at **https://counterdiff.vercel.app** (`vercel.json` SPA rewrites plus `CSP` / `X-Content-Type-Options` / `Referrer-Policy` headers, built with `VITE_API_BASE_URL=https://rivaldiff.onrender.com`).
-   - **Backend API (Render Frankfurt Free Tier):** Deployed at `https://rivaldiff.onrender.com` (`render.yaml`). Ensure `CORS_ALLOWED_ORIGINS` includes `https://counterdiff.vercel.app,http://localhost:5173`, configure `GROQ_API_KEY` (and optional free keys), and update `GIT_SHA` on each release.
+   - **Frontend SPA (Vercel Hobby):** Deployed at **https://counterdiff.vercel.app** (`vercel.json` SPA rewrites plus `CSP` / `X-Content-Type-Options` / `Referrer-Policy` headers, built with `VITE_API_BASE_URL=https://counterdiff.onrender.com`).
+   - **Backend API (Render Frankfurt Free Tier):** Deployed at `https://counterdiff.onrender.com` (`render.yaml`). Ensure `CORS_ALLOWED_ORIGINS` includes `https://counterdiff.vercel.app,http://localhost:5173`, configure `GROQ_API_KEY` (and optional free keys), and update `GIT_SHA` on each release.
 2. **Frozen Live Replay Fixtures (`replay_call1.json`):**
    - Genuine free-tier Call #1 recordings are already committed at `demo/scenarios/s1_pricing_overhaul/replay_call1.json` and `demo/scenarios/s2_enterprise_pivot/replay_call1.json` and validated in CI by `backend/tests/unit/test_replay_prompt_hash.py`.
    - Only re-record if `classify_v1` prompts change, using a live free key:
