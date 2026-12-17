@@ -198,7 +198,7 @@ Disallow: /
 
 ---
 
-## Repository Structure & Build Status
+## Repository Structure
 
 ```text
 RivalDiff/
@@ -222,16 +222,15 @@ RivalDiff/
 │       ├── components/     # Stepper, FrugalityMeter, DiffView, SignalCard, CounterInterpretation, StanceSelector, RationaleInput, DraftCard, ByokModal
 │       ├── lib/            # Typed API client, Zod mirror schemas, memory-only BYOK context, formatters
 │       ├── pages/          # Setup, Progress, NoChange, Gate, Outputs, Audit
-│       └── tests/          # Vitest specs (app, byok, gate, outputs, phase6)
+│       └── tests/          # Vitest component, gate, BYOK, and live-URL specs
 ├── e2e/                    # Playwright E2E smoke suite (S1 replay, HTTP 409 check, draft review, verify_audit.py)
 ├── demo/scenarios/         # Shared HTML fixtures + S1 (Checkwise), S2 (Cadenza HQ), S3 (Pulsegrid)
-├── docs/                   # architecture.{mmd,svg,png}, judge-quickstart.md, ai-disclosure.md, human-judgment.md, responsible-ai.md, devpost-page.md, demo-video-script.md, benchmark/, fr/
+├── docs/                   # architecture.{mmd,svg,png}, judge-quickstart.md, ai-disclosure.md, human-judgment.md, responsible-ai.md, devpost-page.md, benchmark/, fr/
 ├── scripts/                # verify_audit.py, record_replay.py, naive_token_baseline.py, export_diagram.sh, measure_runs.py, benchmark_report.py
 ├── docker-compose.yml      # api, web, and optional ollama profile
 ├── render.yaml             # Render Blueprint (Frankfurt, free tier)
 ├── vercel.json             # Vercel Hobby SPA rewrites + CSP/security headers
 ├── blueprint.md            # Full 12-section architecture & verification spec
-├── Phase.md                # 10-phase implementation roadmap & subagent delegation plan
 ├── THIRD_PARTY.md          # Open-source dependencies, container images, Vite template notice, and licenses
 ├── Makefile                # dev, lint, test, golden, diagram, replay-record, measure targets
 ├── .env.example            # Blank environment variable template (zero secrets)
@@ -248,18 +247,8 @@ RivalDiff/
 | **Human Judgment by Design** | [`docs/human-judgment.md`](docs/human-judgment.md) | Complete; participant metrics table awaiting timed trials |
 | **Responsible AI & GDPR** | [`docs/responsible-ai.md`](docs/responsible-ai.md) | Complete; Gemini free tier kept as a backup, EEA terms restriction documented as a known open issue |
 | **Time-Saved Protocol & Report** | [`docs/benchmark/protocol.md`](docs/benchmark/protocol.md) | Protocol, consent, task cards & CSV schemas ready; AI [dry run](docs/benchmark/dry-run-2026-12-17.md) done (not benchmark data); `docs/time-saved-report.md` generated after participant trials |
-| **Devpost Copy & Video Script** | [`docs/devpost-page.md`](docs/devpost-page.md) · [`docs/demo-video-script.md`](docs/demo-video-script.md) | Drafted; insert YouTube video URL, gate GIF, measured figures & team names after trials |
+| **Devpost Submission Copy** | [`docs/devpost-page.md`](docs/devpost-page.md) | Drafted; insert YouTube video URL, gate GIF, measured figures & team names after trials |
 | **Documentation Française (EN Summary)** | [`docs/fr/README.fr.md`](docs/fr/README.fr.md) | Complete |
-
-### Current Roadmap Status
-
-| Phase | Scope | Status | Reference |
-|---|---|---|---|
-| **Phases 0–4** | Repo bootstrap, CI guardrails, `S1`–`S3` fixtures, 0-token diff engine, free-only LLM router/verifiers, SQLite/gate/audit API, and 4-screen React SPA | Complete & verified | [`Phase.md`](Phase.md) |
-| **Phase 5** | Containerization, €0.00 `render.yaml`/`vercel.json` hosting, committed `S1`/`S2` `replay_call1.json` fixtures, passing Playwright E2E CI (`e2e.yml`), live Render (`https://rivaldiff.onrender.com`) & Vercel (`https://rivaldiff-alpha.vercel.app`) deploys | Deployed (update Render `CORS_ALLOWED_ORIGINS` + `GROQ_API_KEY` and redeploy `main` to finish wiring) | [`docs/judge-quickstart.md`](docs/judge-quickstart.md) |
-| **Phase 6** | Live URL SSRF guard, RFC 9309 `robots.txt`, zero-cookie `fetcher.py`, `pii.py` scrubber, stored/pasted baselines, privacy notices (`F15`), EU note (`F5`), minor changes (`F17`), `0.9` confidence cap, cognitive metrics, `gitleaks` & `npm audit` clean | Complete & verified (`322` backend tests / `31` frontend tests green at last security review; redeploy Render to serve latest commit) | [`docs/responsible-ai.md`](docs/responsible-ai.md) |
-| **Phase 7 (`P1` Stretch)** | Optional offline SPA replay, Wayback baseline, Ollama compose profile, HF backup, double-fetch A/B check | Optional (per [`Phase.md`](Phase.md) go/no-go rule: skip unless P0 benchmark & Render wiring finish ahead of Dec 16 freeze) | [`Phase.md`](Phase.md) |
-| **Phases 8–9** | Telemetry/benchmark scripts, architecture diagrams, Responsible AI, Human Judgment, Devpost copy, video script, FR docs; timed participant study, `make measure`, video recording, and `v1.0-submission` tag | Code & written docs complete; human measurements, video upload & Devpost submission remaining | [`Phase.md`](Phase.md), [`docs/demo-video-script.md`](docs/demo-video-script.md) |
 
 ---
 

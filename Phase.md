@@ -378,10 +378,10 @@ Read `blueprint.md` sections `§2.1`, `§6.8`, `§8.5`, `§9.1`–`§9.10`, `§1
 ### Files to Create / Modify
 - Scripts: `scripts/{measure_runs.py, benchmark_report.py}`
 - Benchmark kit: `docs/benchmark/{protocol.md, consent_form.md, task_cards/task.md, task_cards/deliverable_template.md, raw_timings.csv, quality_scores.csv, token_stats.csv}`
-- Diagrams & docs: `docs/architecture.{mmd,svg,png}`, `docs/{ai-disclosure.md, ai-disclosure.generated.md, time-saved-report.md, human-judgment.md, responsible-ai.md, devpost-page.md, demo-video-script.md}`, `docs/fr/README.fr.md`
+- Diagrams & docs: `docs/architecture.{mmd,svg,png}`, `docs/{ai-disclosure.md, ai-disclosure.generated.md, time-saved-report.md, human-judgment.md, responsible-ai.md, devpost-page.md}`, `docs/fr/README.fr.md`
 
 ### Subagent Delegation
-- `Neon (Medium)` [parallel]: Benchmark templates (`consent_form.md`, `task.md`, `deliverable_template.md`, CSV headers), `architecture.mmd` export, `demo-video-script.md`, and `docs/fr/README.fr.md`.
+- `Neon (Medium)` [parallel]: Benchmark templates (`consent_form.md`, `task.md`, `deliverable_template.md`, CSV headers), `architecture.mmd` export, and `docs/fr/README.fr.md`.
 - `Neon (High)` [parallel]: `scripts/{measure_runs.py, benchmark_report.py}` and core docs (`ai-disclosure.md`, `human-judgment.md`, `responsible-ai.md`, `devpost-page.md`).
 - `Carbon (High)` [sequential final review]: Cross-document evidence audit against `blueprint.md §1.4` and `§11.1` (all 9 Devpost deliverables).
 
@@ -394,7 +394,7 @@ Read `blueprint.md` sections `§2.1`, `§6.8`, `§8.5`, `§9.1`–`§9.10`, `§1
    - `docs/ai-disclosure.md`: runtime models, dated Day-0/Day-8 free-tier limits, generated measured token table, full development-time AI table (including Antigravity Claude & Gemini drafting of `blueprint.md` + `Phase.md`), and third-party OSS/templates.
    - `docs/human-judgment.md`: agent-vs-human responsibility table, closed-loop gate design rationale, and aggregated `cognitive_metrics`.
    - `docs/responsible-ai.md`: data inventory, privacy notice, dated free-tier provider data-use caveats (`§10.4`), 18 failure modes (`§10.5`), bias/cognitive risks (`§10.6`), and verbatim limitations statement (`§10.8`).
-   - `docs/devpost-page.md` (`§11.2` 13-part outline), `docs/demo-video-script.md` (`§11.4` 2:50 storyboard), and `docs/fr/README.fr.md` (with an English summary at the top).
+   - `docs/devpost-page.md` (`§11.2` 13-part outline) and `docs/fr/README.fr.md` (with an English summary at the top).
 
 ### Human-Only Actions
 - **Day 6:** Run excluded internal pilot benchmark to refine task wording.

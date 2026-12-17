@@ -440,7 +440,6 @@ rivaldiff/
 │   ├── human-judgment.md
 │   ├── responsible-ai.md
 │   ├── devpost-page.md
-│   ├── demo-video-script.md
 │   ├── judge-quickstart.md
 │   ├── benchmark/{protocol.md, task_cards/, raw_timings.csv, quality_scores.csv, consent_form.md}
 │   └── fr/{README.fr.md, …}         # French versions, each opening with an English summary
@@ -1795,7 +1794,7 @@ Weekly competitor watch → decisions → battlecard + copy (see task card).
 | BYOK API key | Founder | Credential | Browser memory → request header → in-memory provider object | Request lifetime only | Never stored, logged or exported |
 | IP address | HTTP request | Yes (online identifier) | slowapi in-memory counter; Render platform access logs (controlled by Render) | Our app: memory only, ≤ 1 hour window; platform: per Render policy | Legitimate interest: abuse prevention for a shared free quota |
 | Telemetry (tokens, latency, provider) | System | No | SQLite + audit export | 7 days | — |
-| Benchmark data | Participants | Pseudonymous (P1–P3) | Team laptops; aggregated CSV in repo | Recordings deleted after scoring (by Dec 16); CSV kept | Consent form; no names published |
+| Benchmark data | Participants | Pseudonymous (P1–P3) | Team laptops; aggregated CSV in repo | Recordings deleted after scoring (by Dec 18); CSV kept | Consent form; no names published |
 
 No accounts, no tracking or analytics cookies, no third-party scripts in the SPA. **Privacy notice** is linked in the footer (`docs/responsible-ai.md#privacy-notice`).
 
@@ -1887,7 +1886,7 @@ No accounts, no tracking or analytics cookies, no third-party scripts in the SPA
 | # | Devpost requirement | Repo / link | Owner | Done when |
 |---|---|---|---|---|
 | 1 | English project page | `docs/devpost-page.md` → pasted into Devpost; FR docs in `docs/fr/` with EN summary at top | D | All Devpost fields filled; links clicked from an incognito window |
-| 2 | Demo video ≤ 3:00 | YouTube (public) link in README + Devpost; script `docs/demo-video-script.md` | C + D | Duration ≤ 2:55; shows full E2E incl. gate; secret check passed |
+| 2 | Demo video ≤ 3:00 | YouTube (public) link in README + Devpost | C + D | Duration ≤ 2:55; shows full E2E incl. gate; secret check passed |
 | 3 | Zero-cost testing | Vercel URL, Render URL, HF Space backup URL, `docs/judge-quickstart.md`, BYOK, Replay, `docker compose up` | A | A non-team person completes S1 from the README alone in < 5 min |
 | 4 | Public repo + install instructions | GitHub public repo, `README.md`, `Makefile`, MIT licence | A | Fresh clone → `docker compose up` works on a clean machine |
 | 5 | Architecture diagram | `docs/architecture.mmd`, `.svg`, `.png`; embedded in README and Devpost gallery | D | Matches the code (reviewed on Day 8) |
@@ -1978,7 +1977,7 @@ All times CET (UTC+1). Daily stand-up 09:30 (15 min); integration merge to `main
 | **A — Pipeline & Infra** (ingest, diff, state machine, deploy) | Member 1 | Member 1 | Member 1 (A + B) |
 | **B — LLM & Guardrails** (router, schemas, prompts, verifier, telemetry numbers) | Member 2 | Member 1 (A + B) | Member 1 (A + B) |
 | **C — Frontend & UX** (all screens, meter, gate, video editing) | Member 3 | Member 2 | Member 2 (C + D) |
-| **D — Product, Docs & Benchmark** (fixtures, docs, benchmark, Devpost, video script) | Member 4 | Member 3 | Member 2 (C + D) |
+| **D — Product, Docs & Benchmark** (fixtures, docs, benchmark, Devpost) | Member 4 | Member 3 | Member 2 (C + D) |
 
 For 2-person teams the P1 list is cut by default (§12.2), and the benchmark grader is a friend outside the team, briefed with the rubric.
 
@@ -2004,7 +2003,7 @@ For 2-person teams the P1 list is cut by default (§12.2), and the benchmark gra
 | 5 | Sun Dec 13 | Dockerfile, `render.yaml` (Frankfurt), Vercel project, CORS, `/healthz` `/readyz` | `template_synth.py`; terminal fallbacks; `ReplayProvider` | Outputs screen (battlecards, drafts, review actions); Audit screen | Playwright smoke; README quickstart v1; `human-judgment.md` draft | **M2: deployed; S1–S3 run on the live URL** (22:00 check) |
 | 6 | Mon Dec 14 | Live URL mode: `url_guard.py` (SSRF), `robots.py`, `fetcher.py`, `pii.py`, stored baseline, paste mode + tests | BYOK headers; shared-quota guard; slowapi; chaos toggle; **prompt freeze 18:00** → `record_replay.py` for S1/S2 | BYOK modal; Replay and Cold-start banners; error and empty states; mobile layout | Benchmark pilot (team member, excluded); refine task card + facilitator script; confirm P1–P3 slots | Prompts frozen, replays recorded |
 | 7 | Tue Dec 15 | Grader setup; fixes from benchmark observations | Injection fixture test; fixes from benchmark observations | UX fixes from logged help requests | **Benchmark day:** 6 timed runs (P1–P3, Latin square) on prod build `v0.9`; blind grading; `benchmark_report.py` → `time-saved-report.md` | **M3: P0 feature-complete** (20:00) |
-| 8 | Wed Dec 16 | P1 items if M2 was on time (Wayback, HF backup, static replay), else hardening; `pip-audit`/`npm audit` fixes | `measure_runs.py` → disclosure token table; re-verify provider limits; finish `ai-disclosure.md` | Accessibility + copy pass; Devpost screenshots/GIF | Finish `responsible-ai.md`, `human-judgment.md` (with cognitive metrics), architecture PNG/SVG export, Devpost text, video script | **Feature freeze 20:00** |
+| 8 | Wed Dec 16 | P1 items if M2 was on time (Wayback, HF backup, static replay), else hardening; `pip-audit`/`npm audit` fixes | `measure_runs.py` → disclosure token table; re-verify provider limits; finish `ai-disclosure.md` | Accessibility + copy pass; Devpost screenshots/GIF | Finish `responsible-ai.md`, `human-judgment.md` (with cognitive metrics), architecture PNG/SVG export, Devpost text | **Feature freeze 20:00** |
 | 9 | Thu Dec 17 | Fresh-clone test on a clean machine (`docker compose up`); incognito prod test | All-providers-down test on staging; BYOK test with a new free key; chaos test | Record and edit video (≤ 2:55), captions, upload | Devpost draft complete with all links; FR docs; secret frame-check of the video | **Code freeze 18:00** → tag `v1.0.0-rc` |
 | 10 | Fri Dec 18 | 09:00 checklist (§11.6); 10:00 tag `v1.0-submission`, verify deployed SHA | Final `/readyz` + quota check | Final video link check (logged out) | **12:00 submit on Devpost**; save "Submitted" screenshot | Buffer 12:00–17:00; **deadline 17:00 CET** |
 

@@ -45,7 +45,7 @@ RivalDiff is a deterministic-first competitor positioning and pricing watchdog b
 
 1. **Hosted Deployment Setup (Render + Vercel):**
    - **Frontend SPA (Vercel Hobby):** Deployed at **https://rivaldiff-alpha.vercel.app** (`vercel.json` SPA rewrites plus `CSP` / `X-Content-Type-Options` / `Referrer-Policy` headers, built with `VITE_API_BASE_URL=https://rivaldiff.onrender.com`).
-   - **Backend API (Render Frankfurt Free Tier):** Deployed at `https://rivaldiff.onrender.com` (`render.yaml`). Ensure `CORS_ALLOWED_ORIGINS` includes `https://rivaldiff-alpha.vercel.app,https://rivaldiff-cloa-x.vercel.app,http://localhost:5173`, configure `GROQ_API_KEY` (and optional free keys), and update `GIT_SHA` on each release.
+   - **Backend API (Render Frankfurt Free Tier):** Deployed at `https://rivaldiff.onrender.com` (`render.yaml`). Ensure `CORS_ALLOWED_ORIGINS` includes `https://rivaldiff-alpha.vercel.app,http://localhost:5173`, configure `GROQ_API_KEY` (and optional free keys), and update `GIT_SHA` on each release.
 2. **Frozen Live Replay Fixtures (`replay_call1.json`):**
    - Genuine free-tier Call #1 recordings are already committed at `demo/scenarios/s1_pricing_overhaul/replay_call1.json` and `demo/scenarios/s2_enterprise_pivot/replay_call1.json` and validated in CI by `backend/tests/unit/test_replay_prompt_hash.py`.
    - Only re-record if `classify_v1` prompts change, using a live free key:

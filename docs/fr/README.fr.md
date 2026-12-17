@@ -78,6 +78,6 @@ Source Mermaid vérifiée sur le code : [`docs/architecture.mmd`](../architectur
 - **Jugement humain par conception :** [`docs/human-judgment.md`](../human-judgment.md)
 - **IA responsable, RGPD et limites :** [`docs/responsible-ai.md`](../responsible-ai.md)
 - **Protocole de mesure temps gagné :** [`docs/benchmark/protocol.md`](../benchmark/protocol.md)
-- **Page Devpost & script vidéo :** [`docs/devpost-page.md`](../devpost-page.md) · [`docs/demo-video-script.md`](../demo-video-script.md)
+- **Page Devpost :** [`docs/devpost-page.md`](../devpost-page.md)
 
 **Équipe :** 2 à 4 étudiants de l'enseignement supérieur (HETIC Paris, 18+), code et documentation produits entre le 16 novembre et le 18 décembre 2026 sous licence MIT ([`LICENSE`](../../LICENSE)).

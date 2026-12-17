@@ -99,7 +99,7 @@ Ground truth (material change groups from the scenarios' must-detect lists, `blu
 
 1. Commit `raw_timings.csv` and `quality_scores.csv`.
 2. Run `python scripts/benchmark_report.py` to generate `docs/time-saved-report.md`. Do not edit the numbers by hand.
-3. **Delete all screen recordings** once grading is finished (by Dec 16), as promised in the consent form.
+3. **Delete all screen recordings** once grading is finished (by Dec 18), as promised in the consent form.
 
 ## 9. Honesty rules
 

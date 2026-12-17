@@ -11,7 +11,7 @@
 ## What we record
 
 - Your task times and the deliverables you produce, stored under a **pseudonymous ID** (P1, P2, …), never your name.
-- A screen recording of your screen during the tasks, used only to check the timings. **Recordings are deleted once scoring is finished (no later than Dec 16, 2026).**
+- A screen recording of your screen during the tasks, used only to check the timings. **Recordings are deleted once scoring is finished (no later than Dec 18, 2026).**
 - No camera or microphone recording. No personal data is published.
 
 ## How the data is used
