@@ -1,7 +1,7 @@
 {
   "id": "s2_enterprise_pivot",
-  "title": "Freemium removal and enterprise pivot",
-  "description": "Cadenza HQ drops its Free tier, raises Pro from €6 to €9 billed annually with a 10-seat minimum, launches a Custom pricing Enterprise tier with SSO/SCIM/SOC 2, and rewrites its homepage for enterprise operations teams.",
+  "title": "Cadenza HQ homepage and pricing page",
+  "description": "Compare last week's homepage and pricing page with today's.",
   "competitor_name": "Cadenza HQ",
   "urls": [
     "https://cadenzahq.example/",

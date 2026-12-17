@@ -13,10 +13,10 @@ Python strips boilerplate, scrubs incidental contact strings, aligns content blo
 See the standalone judge guide in [`docs/judge-quickstart.md`](docs/judge-quickstart.md) (all paths run at `€0.00`).
 
 1. Open the live demo at **https://rivaldiff-alpha.vercel.app** (FastAPI backend: `https://rivaldiff.onrender.com`; if the free Render server is waking from sleep, click **Replay mode** when ready), or start the full stack locally with `docker compose up --build` (or `make dev`) at `http://localhost:5173`.
-2. Click **`▶ S1` (`Pricing tier overhaul`)** on the setup screen. Watch the deterministic ingest and structural diff finish at `0` tokens, then watch free-tier signal extraction populate verified quotes in the persistent **Frugality Meter**.
+2. Click **`▶ S1` (`Checkwise pricing page`)** on the setup screen. Watch the deterministic ingest and structural diff finish at `0` tokens, then watch free-tier signal extraction populate verified quotes in the persistent **Frugality Meter**.
 3. At the **Strategic Stance Gate**, log your blind gut verdict first (`1`, `2`, or `3` keys work), reveal the AI classification next to the amber *"Why you might ignore this"* counter-interpretation, verify the server gate (premature `POST /api/runs/{id}/synthesize` returns HTTP `409 Conflict`), and submit a final verdict, strategic stance, and one-sentence founder rationale for each signal.
 4. Inspect the stance-conditioned battlecard and landing-page copy drafts (every draft keeps a `DRAFT` watermark until you accept, edit, or reject it individually) and export `audit.json`, `audit.md`, or `battlecard.md`.
-5. Click **`▶ S3` (`Noisy non-material change`)** to verify the **0-token short-circuit**: `"No Material Change Detected"` with `0` LLM tokens spent. Optional: tick **"Simulate Groq rate limit (429)"** on Setup to trigger an automatic live fallback across free providers in the Frugality Meter.
+5. Click **`▶ S3` (`Pulsegrid homepage`)** to verify the **0-token short-circuit**: `"No Material Change Detected"` with `0` LLM tokens spent. Optional: tick **"Simulate Groq rate limit (429)"** on Setup to trigger an automatic live fallback across free providers in the Frugality Meter.
 
 ---
 
@@ -130,7 +130,7 @@ All three built-in scenarios use the fictional agency SaaS product **Tallyflow**
 | Scenario | Competitor & URLs | What changes (T-1 → T0) | Golden Diff Output |
 |---|---|---|---|
 | `s1_pricing_overhaul` | **Checkwise** (`https://checkwise.example/pricing`) | Shrinks Free tier (5 → 3 users), launches €5 Starter tier, raises Team (€8 → €10) with `AI client reports (beta)`, renames Business to Scale (€15 → €18 + SSO/Talk to sales), hides footer/cookie/relative-time noise | `16` material chunks, `1` minor chunk (`short_circuit: false`) |
-| `s2_enterprise_pivot` | **Cadenza HQ** (`https://cadenzahq.example/`, `https://cadenzahq.example/pricing`) | Drops Free tier, shifts homepage from startup async standups to enterprise ops + `Book a demo` + SOC 2/SCIM, raises Pro (€6 → €9 annual, 10-seat min), adds Custom Enterprise tier | `32` material chunks, `3` minor chunks (`short_circuit: false`) |
+| `s2_enterprise_pivot` | **Cadenza HQ** (`https://cadenzahq.example/`, `https://cadenzahq.example/pricing`) | Drops Free tier, shifts homepage from startup async standups to enterprise ops + `Book a demo` + SOC 2/SCIM, raises Pro (€6 → €9 annual, 10-seat min), adds Custom Enterprise tier | `33` material chunks, `3` minor chunks (`short_circuit: false`) |
 | `s3_noise_only` | **Pulsegrid** (`https://pulsegrid.example/`) | 11 cosmetic edits: footer copyright year, cookie banner text, UTC clock, relative deploy time, curly quotes, double whitespace, UTM tracking, nav order, CSRF token, hashed JS bundle, en-dash | `0` material chunks, `2` minor chunks (**`short_circuit: true`**, `0` LLM tokens) |
 
 ---
@@ -246,8 +246,8 @@ RivalDiff/
 | **Architecture Diagram** | [`docs/architecture.png`](docs/architecture.png) ([`.mmd`](docs/architecture.mmd), [`.svg`](docs/architecture.svg)) | Exported & verified against code |
 | **AI Disclosure Statement** | [`docs/ai-disclosure.md`](docs/ai-disclosure.md) · [`docs/ai-disclosure.generated.md`](docs/ai-disclosure.generated.md) | Complete (5-repeat live Groq token benchmark in [`token_stats.csv`](docs/benchmark/token_stats.csv)) |
 | **Human Judgment by Design** | [`docs/human-judgment.md`](docs/human-judgment.md) | Complete; participant metrics table awaiting timed trials |
-| **Responsible AI & GDPR** | [`docs/responsible-ai.md`](docs/responsible-ai.md) | Complete; one open team policy decision on Gemini EEA terms |
-| **Time-Saved Protocol & Report** | [`docs/benchmark/protocol.md`](docs/benchmark/protocol.md) | Protocol, consent, task cards & CSV schemas ready; `docs/time-saved-report.md` generated after participant trials |
+| **Responsible AI & GDPR** | [`docs/responsible-ai.md`](docs/responsible-ai.md) | Complete; Gemini free tier kept as a backup, EEA terms restriction documented as a known open issue |
+| **Time-Saved Protocol & Report** | [`docs/benchmark/protocol.md`](docs/benchmark/protocol.md) | Protocol, consent, task cards & CSV schemas ready; AI [dry run](docs/benchmark/dry-run-2026-12-17.md) done (not benchmark data); `docs/time-saved-report.md` generated after participant trials |
 | **Devpost Copy & Video Script** | [`docs/devpost-page.md`](docs/devpost-page.md) · [`docs/demo-video-script.md`](docs/demo-video-script.md) | Drafted; insert YouTube video URL, gate GIF, measured figures & team names after trials |
 | **Documentation Française (EN Summary)** | [`docs/fr/README.fr.md`](docs/fr/README.fr.md) | Complete |
 

@@ -7,7 +7,11 @@ import json
 import sys
 
 from app.diff.engine import DiffResult, run_diff
-from app.ingest.demo_loader import DEFAULT_SCENARIOS_DIR, load_scenario_snapshots
+from app.ingest.demo_loader import (
+    DEFAULT_SCENARIOS_DIR,
+    list_scenarios,
+    load_scenario_snapshots,
+)
 
 
 def _serialize_diff(result: DiffResult) -> str:
@@ -33,7 +37,7 @@ def test_golden_s1() -> None:
 def test_golden_s2() -> None:
     result = _assert_matches_golden("s2_enterprise_pivot")
     assert result.short_circuit is False
-    assert len(result.material_chunk_ids) == 32
+    assert len(result.material_chunk_ids) == 33
 
 
 def test_golden_s3() -> None:
@@ -68,3 +72,11 @@ def test_determinism() -> None:
         payload = _serialize_diff(result).encode("utf-8")
         digests.add(hashlib.sha256(payload).hexdigest())
     assert len(digests) == 1
+
+
+def test_scenario_cards_do_not_reveal_the_answer() -> None:
+    """Benchmark participants read these cards before the task (docs/benchmark/protocol.md)."""
+    spoilers = ("€", "price", "tier", "enterprise", "material", "noise", "noisy", "free")
+    for meta in list_scenarios():
+        card = f"{meta.title} {meta.description}".casefold()
+        assert not [word for word in spoilers if word in card], card

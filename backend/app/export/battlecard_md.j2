@@ -38,7 +38,7 @@ Product: **{{ pos.product_name }}** — {{ pos.key_differentiator | default("") 
 {%- set sig = (a.ai_findings | selectattr("signal_id", "equalto", sid) | first) | default(none) -%}
 {%- set status = item.review_status | default("pending") -%}
 {%- set gen = item.generator | default("llm") -%}
-### {{ entry.competitor_move | default("Battlecard Entry") }} (`{{ sid }}`)
+### {% if status == "edited" %}Founder-edited battlecard{% elif status == "rejected" %}Rejected battlecard{% else %}{{ entry.competitor_move | default("Battlecard Entry") }}{% endif %} (`{{ sid }}`)
 - **Status:** {% if status == "pending" %}DRAFT — pending founder review{% else %}{{ status | upper }}{% endif %} · **Stance:** `{{ entry.stance_applied | default(item.founder_stance | default("—")) }}` · **Generator:** `{{ gen }}`
 - **Because you decided:** "{{ item.founder_rationale | default(dec.rationale if dec else "—") }}"
 
@@ -56,6 +56,12 @@ Product: **{{ pos.product_name }}** — {{ pos.key_differentiator | default("") 
 - No verified citation attached.
 {% endif %}
 
+{% if status == "edited" %}
+#### Battlecard Text
+{{ item.edited_text }}
+{% elif status == "rejected" %}
+_Rejected by the founder; AI text omitted (kept in audit.json)._
+{% else %}
 #### Talk Track
 {% for bullet in entry.talk_track | default([]) %}
 - {{ bullet }}
@@ -67,8 +73,6 @@ Product: **{{ pos.product_name }}** — {{ pos.key_differentiator | default("") 
 {% if item.flags %}
 - **Flags:** {% for f in item.flags %}`{{ f.code }}` ({{ f.detail }}){% if not loop.last %}; {% endif %}{% endfor %}
 {% endif %}
-{% if item.edited_text %}
-- **Founder edited note:** {{ item.edited_text }}
 {% endif %}
 
 {% endfor %}
@@ -89,9 +93,13 @@ No battlecard entries available.
 {% if dec %}
 - **Because you decided:** "{{ dec.rationale | default("—") }}" (stance: `{{ dec.stance | default("—") }}`)
 {% endif %}
+{% if status == "rejected" %}
+- _Rejected by the founder; AI text omitted (kept in audit.json)._
+{% else %}
 - **Draft copy:** "{{ item.edited_text or sug.draft_text | default("") }}"
 - **Why this supports stance:** {{ sug.why_this_supports_stance | default("—") }}
-{% if item.flags %}
+{% endif %}
+{% if item.flags and status not in ("edited", "rejected") %}
 - **Flags:** {% for f in item.flags %}`{{ f.code }}` ({{ f.detail }}){% if not loop.last %}; {% endif %}{% endfor %}
 {% endif %}
 

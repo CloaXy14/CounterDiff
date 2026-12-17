@@ -9,6 +9,7 @@ from typing import Literal
 from pydantic import BaseModel
 from rapidfuzz import fuzz
 
+from app.diff.normalize import normalize
 from app.ingest.extractor import Block
 
 REPLACE_MIN_SIMILARITY: float = 0.5
@@ -51,6 +52,10 @@ def drop_moves(changes: list[RawChange]) -> tuple[list[RawChange], int]:
     return remaining, reorder_count
 
 
+def _section_names(blocks: list[Block]) -> set[str]:
+    return {normalize(name).casefold() for block in blocks for name in block.section_path}
+
+
 def align_with_stats(
     before: list[Block],
     after: list[Block],
@@ -61,6 +66,15 @@ def align_with_stats(
         b=[block.key for block in after],
         autojunk=False,
     )
+
+    before_names = _section_names(before)
+    after_names = _section_names(after)
+
+    def _same_or_renamed_section(left_block: Block, right_block: Block) -> bool:
+        # A heading present on both pages is a different section (Free vs Pro), not a rename.
+        old = _section_names([left_block])
+        new = _section_names([right_block])
+        return not ((old - new) & after_names or (new - old) & before_names)
 
     raw_changes: list[RawChange] = []
     equal_pairs: list[tuple[Block, Block]] = []
@@ -92,6 +106,7 @@ def align_with_stats(
                 for left_block in left
                 for right_block in right
                 if left_block.kind == right_block.kind
+                and _same_or_renamed_section(left_block, right_block)
             ),
             key=lambda item: (-item[0], item[1].block_id, item[2].block_id),
         )

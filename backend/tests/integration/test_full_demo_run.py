@@ -388,6 +388,16 @@ async def test_full_s1_demo_lifecycle_and_delete(
             assert "RivalDiff Battlecard & Copy Pack" in battlecard_resp.text
             assert "Because you decided:" in battlecard_resp.text
             assert rationale_1 in battlecard_resp.text
+            # Edited and rejected drafts must not leak the AI text the founder replaced.
+            contents = [d["content"] for d in drafts]
+            assert "Flat €49/month up to 25 people — zero seat taxes." in battlecard_resp.text
+            for content in contents[1:3]:
+                ai_text = (
+                    content["entry"]["talk_track"][0]
+                    if "entry" in content
+                    else content["suggestion"]["draft_text"]
+                )
+                assert ai_text not in battlecard_resp.text
 
             del_resp = await client.delete(f"/api/runs/{run_id}")
             assert del_resp.status_code == 204

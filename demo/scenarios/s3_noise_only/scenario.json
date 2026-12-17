@@ -1,7 +1,7 @@
 {
   "id": "s3_noise_only",
-  "title": "Noisy non-material change",
-  "description": "Pulsegrid changes in 11 places—footer year, cookie banner, UTC status timestamp, relative deploy time, smart quotes, whitespace, UTM parameters, nav link order, CSRF token, hashed script bundle, and en-dash—with zero material signal.",
+  "title": "Pulsegrid homepage",
+  "description": "Compare last week's homepage with today's.",
   "competitor_name": "Pulsegrid",
   "urls": [
     "https://pulsegrid.example/"

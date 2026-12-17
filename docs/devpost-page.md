@@ -2,7 +2,7 @@
 
 Paste each section below into the matching Devpost field. Outline from [`blueprint.md`](../blueprint.md) §11.2.
 
-> **Before pasting**, replace every `TODO(team)` (search this file for `TODO`). Open items: video link, gate GIF, measured time-saved numbers (benchmark), the Gemini EEA decision, and team names. Then click every link from an incognito window (§11.1 "Done when").
+> **Before pasting**, replace every `TODO(team)` (search this file for `TODO`). Open items: video link, gate GIF, measured time-saved numbers (benchmark), and team names. Then click every link from an incognito window (§11.1 "Done when").
 
 ---
 
@@ -71,7 +71,7 @@ Full report: [Time-Saved Report](https://github.com/CloaXy14/RivalDiff/blob/main
 
 - **Public data only.** RivalDiff reads public pages, respects robots.txt (RFC 9309), stops at bot walls instead of bypassing them, sends no cookies, and identifies itself as `RivalDiffBot`.
 - **Data minimization.** Personal data found on pages is scrubbed before storage or any AI call; only changed chunks leave the server; runs are deleted after 7 days or on request.
-- **Provider caveats, with dated quotes.** Free AI tiers may keep and review prompts; the founder is warned under every text field that is sent to a model, and can self-host with Ollama. `TODO(team): one line on the Gemini EEA decision (see HANDOFF.md §3).`
+- **Provider caveats, with dated quotes.** Free AI tiers may keep and review prompts; the founder is warned under every text field that is sent to a model, and can self-host with Ollama. **Known open issue:** Google's terms allow only its paid services for apps offered to users in the EEA, Switzerland or the UK, and our demo keeps a free-tier Gemini key as a backup behind Groq. We have not resolved this; a real launch would need the paid tier or no Gemini.
 - **18 failure modes documented**, from A/B tests and regional pricing to prompt injection, each with its status (Built / Partial / Documented).
 - **Limitations:**
 

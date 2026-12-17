@@ -355,9 +355,24 @@
       "url": "https://cadenzahq.example/pricing"
     },
     {
-      "after_text": "Minimum 10 seats",
+      "after_text": "",
       "before_text": "Up to 10 users",
       "chunk_id": "c22",
+      "keyword_delta": false,
+      "keywords_added": [],
+      "keywords_removed": [],
+      "kind": "bullet",
+      "material": true,
+      "numeric_delta": true,
+      "op": "removed",
+      "score": 1.1,
+      "section_label": "Simple, transparent pricing > Workspace plans > Free",
+      "url": "https://cadenzahq.example/pricing"
+    },
+    {
+      "after_text": "Minimum 10 seats",
+      "before_text": "",
+      "chunk_id": "c23",
       "keyword_delta": true,
       "keywords_added": [
         "minimum",
@@ -366,16 +381,16 @@
       "keywords_removed": [],
       "kind": "bullet",
       "material": true,
-      "numeric_delta": false,
-      "op": "modified",
-      "score": 0.6333,
+      "numeric_delta": true,
+      "op": "added",
+      "score": 1.5,
       "section_label": "Simple, transparent pricing > Workspace plans > Pro",
       "url": "https://cadenzahq.example/pricing"
     },
     {
       "after_text": "",
       "before_text": "Start free",
-      "chunk_id": "c23",
+      "chunk_id": "c24",
       "keyword_delta": true,
       "keywords_added": [],
       "keywords_removed": [
@@ -392,7 +407,7 @@
     {
       "after_text": "",
       "before_text": "\u20ac6 per user / month",
-      "chunk_id": "c24",
+      "chunk_id": "c25",
       "keyword_delta": true,
       "keywords_added": [],
       "keywords_removed": [
@@ -409,7 +424,7 @@
     {
       "after_text": "",
       "before_text": "Unlimited users",
-      "chunk_id": "c25",
+      "chunk_id": "c26",
       "keyword_delta": true,
       "keywords_added": [],
       "keywords_removed": [
@@ -426,7 +441,7 @@
     {
       "after_text": "Enterprise",
       "before_text": "",
-      "chunk_id": "c26",
+      "chunk_id": "c27",
       "keyword_delta": true,
       "keywords_added": [
         "enterprise"
@@ -443,7 +458,7 @@
     {
       "after_text": "Custom pricing",
       "before_text": "",
-      "chunk_id": "c27",
+      "chunk_id": "c28",
       "keyword_delta": false,
       "keywords_added": [],
       "keywords_removed": [],
@@ -458,7 +473,7 @@
     {
       "after_text": "SSO/SAML and SCIM",
       "before_text": "",
-      "chunk_id": "c28",
+      "chunk_id": "c29",
       "keyword_delta": true,
       "keywords_added": [
         "saml",
@@ -477,7 +492,7 @@
     {
       "after_text": "Start 14-day trial",
       "before_text": "Start free trial",
-      "chunk_id": "c29",
+      "chunk_id": "c30",
       "keyword_delta": true,
       "keywords_added": [],
       "keywords_removed": [
@@ -494,7 +509,7 @@
     {
       "after_text": "SOC 2 Type II report",
       "before_text": "",
-      "chunk_id": "c30",
+      "chunk_id": "c31",
       "keyword_delta": true,
       "keywords_added": [
         "soc 2"
@@ -511,7 +526,7 @@
     {
       "after_text": "Dedicated CSM",
       "before_text": "",
-      "chunk_id": "c31",
+      "chunk_id": "c32",
       "keyword_delta": false,
       "keywords_added": [],
       "keywords_removed": [],
@@ -526,7 +541,7 @@
     {
       "after_text": "99.9% uptime SLA",
       "before_text": "",
-      "chunk_id": "c32",
+      "chunk_id": "c33",
       "keyword_delta": true,
       "keywords_added": [
         "sla",
@@ -544,7 +559,7 @@
     {
       "after_text": "Contact sales",
       "before_text": "",
-      "chunk_id": "c33",
+      "chunk_id": "c34",
       "keyword_delta": true,
       "keywords_added": [
         "contact sales"
@@ -561,7 +576,7 @@
     {
       "after_text": "",
       "before_text": "Yes - Cadenza HQ is free forever for teams of up to 10 users.",
-      "chunk_id": "c34",
+      "chunk_id": "c35",
       "keyword_delta": true,
       "keywords_added": [],
       "keywords_removed": [
@@ -579,7 +594,7 @@
     {
       "after_text": "We offer a 14-day free trial on all plans. There is no free plan.",
       "before_text": "",
-      "chunk_id": "c35",
+      "chunk_id": "c36",
       "keyword_delta": true,
       "keywords_added": [
         "free",
@@ -627,7 +642,8 @@
     "c32",
     "c33",
     "c34",
-    "c35"
+    "c35",
+    "c36"
   ],
   "noise_report": {
     "E1": 4,
@@ -635,6 +651,6 @@
     "E3": 2,
     "N10": 1
   },
-  "raw_changed_blocks": 44,
+  "raw_changed_blocks": 45,
   "short_circuit": false
 }

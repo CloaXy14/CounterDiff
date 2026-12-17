@@ -1221,8 +1221,8 @@ The gate sits **in the middle of the workflow**, after the AI has read the evide
 │ Know what changed. Decide what it means.                                  │
 │                                                                           │
 │ ┌ Try a demo scenario (no setup) ───────────────────────────────────────┐ │
-│ │ [▶ S1 Pricing tier overhaul]  [▶ S2 Freemium removal / enterprise]    │ │
-│ │ [▶ S3 Noisy, nothing material]   ☐ Simulate Groq rate limit (429)     │ │
+│ │ [▶ S1 Checkwise pricing page]  [▶ S2 Cadenza HQ home + pricing]       │ │
+│ │ [▶ S3 Pulsegrid homepage]        ☐ Simulate Groq rate limit (429)     │ │
 │ └───────────────────────────────────────────────────────────────────────┘ │
 │ ┌ Or watch your own competitors ────────────────────────────────────────┐ │
 │ │ Your product name   [__________]                                      │ │
@@ -1394,7 +1394,7 @@ class AuditLog(BaseModel):
 
 ```markdown
 <!-- format illustration: counts and hashes below are placeholders for layout, not measurements -->
-# RivalDiff Decision Audit Log — run 01JF3K…  (mode: demo · S1 Pricing tier overhaul)
+# RivalDiff Decision Audit Log — run 01JF3K…  (mode: demo · S1 Checkwise pricing page)
 Exported 2026-12-15T10:42:11Z · app v1.0.0 (git 3e9c1a2) · chain head a3f9…c21 ✓
 
 ## Snapshots
@@ -1445,7 +1445,7 @@ Aggregated over the benchmark runs and demo rehearsals: the gut→final change r
 ## Test RivalDiff in 60 seconds (free, no sign-up)
 1. Open https://rivaldiff-alpha.vercel.app (the first load may take ~45 s while the free server wakes up;
    click "Replay mode" to start instantly).
-2. Click "▶ S1 Pricing tier overhaul". Watch the 0-token diff, then the AI read.
+2. Click "▶ S1 Checkwise pricing page". Watch the 0-token diff, then the AI read.
 3. At the Strategic Stance Gate, record your gut call, reveal the AI read, then choose a verdict,
    a stance and a one-sentence rationale for each signal. Try "Generate" early: it is blocked.
 4. Review the battlecard drafts (accept/edit/reject) and download the audit log.
@@ -1473,7 +1473,7 @@ All companies below are **fictional** and use reserved `.example` domains (RFC 2
 ```json
 {
   "id": "s1_pricing_overhaul",
-  "title": "Pricing tier overhaul",
+  "title": "Checkwise pricing page",
   "competitor_name": "Checkwise",
   "urls": ["https://checkwise.example/pricing"],
   "positioning": {"product_name": "Tallyflow", "positioning": "…", "icp": "…", "key_differentiator": "…"},

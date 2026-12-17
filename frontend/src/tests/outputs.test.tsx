@@ -14,6 +14,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
 import { ByokProvider } from "../lib/byok";
 import type { Draft, RunDetail } from "../lib/schemas";
+import { DraftCard } from "../components/DraftCard";
 import Outputs from "../pages/Outputs";
 
 function makeDraft(overrides: Partial<Draft> = {}): Draft {
@@ -235,6 +236,25 @@ describe("Outputs, DraftCard & ColdStartBanner Gate 2 regressions", () => {
 
     expect(putRequests).toHaveLength(0);
     expect(screen.queryByLabelText(/Edit draft text/i)).not.toBeInTheDocument();
+  });
+
+  it("collapses the replaced AI text once a battlecard is edited", () => {
+    const { container } = render(
+      <DraftCard
+        draft={makeDraft({
+          review_status: "edited",
+          edited_text: "My own battlecard text.",
+        })}
+        onReview={() => true}
+      />,
+    );
+
+    expect(screen.getByText("My own battlecard text.")).toBeVisible();
+    const original = container.querySelector("details");
+    expect(original).not.toHaveAttribute("open");
+    expect(original).toHaveTextContent(
+      "Per-seat pricing penalizes growing remote agencies.",
+    );
   });
 
   it("keeps DraftCard inline edit textarea open and preserves edited text when reviewDraft rejects (409)", async () => {

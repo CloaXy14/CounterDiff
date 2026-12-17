@@ -1,7 +1,7 @@
 {
   "id": "s1_pricing_overhaul",
-  "title": "Pricing tier overhaul",
-  "description": "Checkwise raises Team and Scale per-seat prices, shrinks the Free tier from 5 to 3 users, introduces a €5 Starter plan, renames Business to Scale with SSO and Talk to sales, and launches beta AI client reports.",
+  "title": "Checkwise pricing page",
+  "description": "Compare last week's pricing page with today's.",
   "competitor_name": "Checkwise",
   "urls": [
     "https://checkwise.example/pricing"

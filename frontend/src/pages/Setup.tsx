@@ -39,25 +39,22 @@ function countUtf8Bytes(value: string): number {
 const FALLBACK_SCENARIOS: readonly DemoScenarioMeta[] = [
   {
     id: "s1_pricing_overhaul",
-    title: "Pricing tier overhaul",
-    description:
-      "Checkwise raises per-seat prices, shrinks Free, adds Starter, and launches beta AI client reports.",
+    title: "Checkwise pricing page",
+    description: "Compare last week's pricing page with today's.",
     competitor_name: "Checkwise",
     urls: ["https://checkwise.example/pricing"],
   },
   {
     id: "s2_enterprise_pivot",
-    title: "Freemium removal and enterprise pivot",
-    description:
-      "Cadenza HQ drops Free, raises Pro with a 10-seat minimum, and pivots its homepage to enterprise.",
+    title: "Cadenza HQ homepage and pricing page",
+    description: "Compare last week's homepage and pricing page with today's.",
     competitor_name: "Cadenza HQ",
     urls: ["https://cadenzahq.example/", "https://cadenzahq.example/pricing"],
   },
   {
     id: "s3_noise_only",
-    title: "Noisy non-material change",
-    description:
-      "Pulsegrid changes in 11 cosmetic places with zero material signal (0-token short-circuit).",
+    title: "Pulsegrid homepage",
+    description: "Compare last week's homepage with today's.",
     competitor_name: "Pulsegrid",
     urls: ["https://pulsegrid.example/"],
   },

@@ -30,7 +30,7 @@ RivalDiff automatise la détection factuelle sans retirer la décision stratégi
 
 1. Ouvrez **https://rivaldiff-alpha.vercel.app** (ou lancez en local avec `docker compose up --build` puis ouvrez `http://localhost:5173`).
    - Si le serveur gratuit Render redémarre (~45 s de mise en veille), attendez la bannière de disponibilité ou cochez **Run in Cached Replay mode**.
-2. Cliquez sur **`▶ S1` (`Pricing tier overhaul`)** pour comparer le produit fictif **Tallyflow** (`49 €/mois` forfait agence) face à **Checkwise**.
+2. Cliquez sur **`▶ S1` (`Checkwise pricing page`)** pour comparer le produit fictif **Tallyflow** (`49 €/mois` forfait agence) face à **Checkwise**.
 3. À la **Porte de Décision Stratégique** (`/run/<id>/gate`) :
    - saisissez votre intuition à l'aveugle avant l'affichage de l'IA (`1`, `2` ou `3`) ;
    - comparez l'analyse IA et la carte ambre « Pourquoi vous pourriez ignorer ce signal » ;
@@ -40,7 +40,7 @@ RivalDiff automatise la détection factuelle sans retirer la décision stratégi
    ```bash
    python3 scripts/verify_audit.py path/to/audit.json
    ```
-5. Cliquez sur **`▶ S3` (`Noisy non-material change`)** pour vérifier l'arrêt déterministe à **0 token dépensé**.
+5. Cliquez sur **`▶ S3` (`Pulsegrid homepage`)** pour vérifier l'arrêt déterministe à **0 token dépensé**.
 
 ### Les 4 modes d'exécution sans coût
 

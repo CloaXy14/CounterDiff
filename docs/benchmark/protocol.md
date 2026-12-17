@@ -32,7 +32,7 @@ Result: 3 manual runs (S1, S2, S3) and 3 RivalDiff runs (S1, S2, S3).
 
 1. Same laptop model for every session, 1080p screen, fresh browser profile, no AI assistants, extensions or bookmarks.
 2. **Manual condition:** open the scenario's T-1 and T0 HTML files from `demo/scenarios/<scenario>/` as local files in two browser tabs (S2 has two page pairs: home and pricing). Open a blank notes document containing `task_cards/deliverable_template.md`.
-3. **RivalDiff condition:** open the production URL on the start page. **Warm the server first** (load `/healthz` until it answers fast) so the free-tier cold start is not charged to RivalDiff. Note the cold-start time separately in `notes`. Live mode, chaos toggle **off**. Same notes document open.
+3. **RivalDiff condition:** open the production URL on the start page. **Warm the server first** (load `/healthz` until it answers fast) so the free-tier cold start is not charged to RivalDiff. Note the cold-start time separately in `notes`. Live mode, chaos toggle **off**. Same notes document open. Check that the scenario cards name only the competitor and its pages; if they describe the changes, the old version is still deployed, so do not start.
 4. Start OBS with an on-screen clock. Have the stopwatch and `raw_timings.csv` open.
 
 ## 5. Session script

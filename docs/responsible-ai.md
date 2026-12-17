@@ -81,7 +81,7 @@ For users in the EEA, Switzerland and the UK, the same section says "the terms u
 
 Under *Use Restrictions*: "You may use only Paid Services when making API Clients available to users in the European Economic Area," Switzerland or the United Kingdom.
 
-> **TODO(team):** this restriction affects the deployed demo, which serves users in France on the team's unpaid Gemini key. The team has to decide how to handle it before the feature freeze (see `HANDOFF.md`). Replace this note with the decision.
+> **Team decision (2026-12-16): Gemini stays enabled on the deployed demo, and this is a known open issue.** The demo serves users in France on the team's unpaid Gemini key, so the restriction quoted above applies to it and is **not resolved**. Gemini is a backup: Groq is tried first for both AI calls, and Gemini is called only when Groq fails or reaches its limit. Adding your own key does not rule Gemini out, because the shared providers remain as fallbacks. To avoid Gemini entirely, self-host without a `GEMINI_API_KEY` (for example with Ollama). Before any use beyond this hackathon demo, the team would need to move Gemini to the paid tier or remove the key.
 
 ### Groq (free tier)
 

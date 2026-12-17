@@ -8,7 +8,7 @@ RivalDiff is a deterministic-first competitor positioning and pricing watchdog b
 
 1. **Open RivalDiff** at **https://rivaldiff-alpha.vercel.app** (backed by `https://rivaldiff.onrender.com`), or locally at `http://localhost:5173` after running `docker compose up --build` or `make dev`.
    - On a cold free-tier Render instance, the top cold-start banner reads *"Waking up free-tier backend (~45 s on cold start)… Or try Replay mode once ready."* Wait for readiness or tick **Run in Cached Replay mode** on Setup to skip live provider latency.
-2. **Launch Scenario S1:** On the Setup screen (`/`), click **`▶ S1` (`Pricing tier overhaul`)** to compare fictional product **Tallyflow** (€49/month flat pricing) against **Checkwise** (`https://checkwise.example/pricing`).
+2. **Launch Scenario S1:** On the Setup screen (`/`), click **`▶ S1` (`Checkwise pricing page`)** to compare fictional product **Tallyflow** (€49/month flat pricing) against **Checkwise** (`https://checkwise.example/pricing`).
    - Watch Stage 1 (HTML extraction) and Stage 2 (noise masking + structural diff) complete at **0 LLM tokens**, suppressing footer years, cookie banners, and timestamps before only material diff chunks reach the free-tier LLM router.
    - Check the persistent **Frugality Meter** in the top bar for live call count, token counts, `% saved` vs clean/raw baselines, active provider, and **`€0.00`**.
 3. **Complete the Strategic Stance Gate (`/run/<id>/gate`):**
@@ -17,13 +17,13 @@ RivalDiff is a deterministic-first competitor positioning and pricing watchdog b
    - **Verify the Server-Enforced HTTP `409` Gate:** Trying to call `POST /api/runs/<id>/synthesize` prematurely while in `AWAITING_HUMAN_REVIEW` returns **HTTP `409 Conflict`** (`{"error": "illegal_transition", "state": "AWAITING_HUMAN_REVIEW", ...}`). Synthesis is blocked on the server until every signal is decided.
    - **Step C (Your Call):** Choose a final verdict (`Material threat`, `Ignore / noise`, or `Needs more evidence`), select a strategic stance (`Ignore`, `Match`, `Counter-Position`, or `Double Down on Differentiator`) for material threats, enter an original one-sentence founder rationale (20–280 chars, ≥5 words), and click **Save & next signal →**. When all signals are decided, click **Submit all decisions** → **Confirm & generate**.
 4. **Review Drafts & Export Audit Chain (`/run/<id>/outputs` & `/run/<id>/audit`):**
-   - Inspect the stance-conditioned battlecard and landing-page copy drafts (each retains a `DRAFT` watermark until you individually **Accept**, **Edit**, or **Reject** it — there is no bulk `"Approve All"` shortcut).
+   - Inspect the stance-conditioned battlecard and landing-page copy drafts (each retains a `DRAFT` watermark until you individually **Accept**, **Edit**, or **Reject** it — there is no bulk `"Approve All"` shortcut). In `battlecard.md`, your edit replaces the AI text and rejected text is left out; `audit.json` keeps the original.
    - Open **Audit Log** to verify the **`Chain intact`** SHA-256 hash-chain badge and download `audit.json`, `audit.md`, or `battlecard.md`. You can independently verify any exported `audit.json` locally:
      ```bash
      python3 scripts/verify_audit.py path/to/rivaldiff-<run_id>-audit.json
      ```
 5. **Verify the 0-Token Short-Circuit (`▶ S3`):**
-   - Return to Setup and click **`▶ S3` (`Noisy non-material change`)**. All 11 cosmetic edits (copyright year, cookie banner, UTC clock, relative time, curly quotes, whitespace, UTM query parameters, nav order, CSRF token, hashed bundle filename, en-dash) are filtered deterministically.
+   - Return to Setup and click **`▶ S3` (`Pulsegrid homepage`)**. All 11 cosmetic edits (copyright year, cookie banner, UTC clock, relative time, curly quotes, whitespace, UTM query parameters, nav order, CSRF token, hashed bundle filename, en-dash) are filtered deterministically.
    - RivalDiff short-circuits with **`No Material Change Detected`** and **0 LLM tokens spent** (`0 calls · 0 tokens · 100% saved · €0.00`).
 6. **Optional — Test Live 429 Fallback (`Simulate Groq rate limit (429)`):**
    - On Setup (with Replay mode unchecked and free server/BYOK keys configured), tick **Simulate Groq rate limit (429)** before clicking **`▶ S1`**. The Frugality Meter logs the injected `429` on Groq and the automatic fallback to Google Gemini (`gemini-3.1-flash-lite`), while keeping runtime cost at **€0.00**.
