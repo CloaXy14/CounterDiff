@@ -864,7 +864,7 @@ export default function Setup() {
             >
               {submittingAction === "live"
                 ? "Starting…"
-                : "Run RivalDiff →"}
+                : "Run CounterDiff →"}
             </button>
           </div>
         </div>

@@ -66,6 +66,8 @@ def load_runs(timings_path: Path, quality_path: Path) -> list[dict[str, object]]
     runs: list[dict[str, object]] = []
     for row in timings:
         condition = row.get("condition", "").strip().lower()
+        if condition == "counterdiff":
+            condition = "rivaldiff"
         scenario = row.get("scenario", "").strip().lower()
         total = _float(row, "total_s")
         if condition not in CONDITIONS:
@@ -148,14 +150,14 @@ def build_report(runs: Sequence[dict[str, object]]) -> str:
         "## Task",
         "",
         "Weekly competitor watch → decisions → battlecard + copy (see "
-        "`docs/benchmark/task_cards/task.md`). Each participant did one manual and one RivalDiff "
+        "`docs/benchmark/task_cards/task.md`). Each participant did one manual and one CounterDiff "
         f"run on different scenarios (Latin square, blueprint §9.5). Runs: {n_manual} manual, "
-        f"{n_rd} RivalDiff.",
+        f"{n_rd} CounterDiff.",
         "",
         "## Before vs after",
         "",
-        "| Scenario | Manual (s) | RivalDiff (s) | Δ (s) | Δ % | Manual recall / FP | "
-        "RivalDiff recall / FP |",
+        "| Scenario | Manual (s) | CounterDiff (s) | Δ (s) | Δ % | Manual recall / FP | "
+        "CounterDiff recall / FP |",
         "|---|---|---|---|---|---|---|",
     ]
 
@@ -192,12 +194,12 @@ def build_report(runs: Sequence[dict[str, object]]) -> str:
         lines.append(
             f"Per-scenario time reduction: mean {statistics.fmean(reductions):.0f}%, "
             f"median {statistics.median(reductions):.0f}%, range {min(reductions):.0f}% to "
-            f"{max(reductions):.0f}% (positive = RivalDiff faster). Quality is shown in the same "
+            f"{max(reductions):.0f}% (positive = CounterDiff faster). Quality is shown in the same "
             "table so any speed-for-quality trade is visible."
         )
     else:
         lines.append(
-            "No scenario has both a manual and a RivalDiff run yet, so no per-scenario reduction "
+            "No scenario has both a manual and a CounterDiff run yet, so no per-scenario reduction "
             "is reported."
         )
 
@@ -238,24 +240,24 @@ def build_report(runs: Sequence[dict[str, object]]) -> str:
         if r["condition"] == "rivaldiff" and str(r.get("onboarding_s") or "").strip()
     ]
     lines += [
-        "## What RivalDiff did NOT speed up (and shouldn't): time at the Stance Gate",
+        "## What CounterDiff did NOT speed up (and shouldn't): time at the Stance Gate",
         "",
         "The gate is a deliberate pause: the founder judges the evidence blind, reads the "
         "counter-argument, then picks a stance and writes a reason. "
         + (
             f"Median time at the gate: {_median(gate_times):.0f} s across "
-            f"{len(gate_times)} RivalDiff runs."
+            f"{len(gate_times)} CounterDiff runs."
             if gate_times
             else "No gate split times were recorded."
         ),
         (
-            f"RivalDiff onboarding (the one-page sheet, included in RivalDiff totals): median "
+            f"CounterDiff onboarding (the one-page sheet, included in CounterDiff totals): median "
             f"{_median(onboarding):.0f} s."
             if onboarding
             else "Onboarding time was not recorded separately."
         ),
         "",
-        "## Help requests and RivalDiff usage",
+        "## Help requests and CounterDiff usage",
         "",
         "| Run | Condition | Scenario | Help requests | LLM calls | Tokens in / out | Provider | "
         "Fallbacks | Notes |",
@@ -301,17 +303,17 @@ def build_report(runs: Sequence[dict[str, object]]) -> str:
             f"`weekly_minutes_saved = (median_manual − median_rivaldiff) × competitors_checked` = "
             f"({_fmt_s(med_m)} s − {_fmt_s(med_r)} s) × {ILLUSTRATIVE_COMPETITORS} ≈ "
             f"{weekly_min:.0f} minutes per week, assuming one task ≈ one competitor check (1–2 "
-            "pages). Weeks where nothing material changed cost RivalDiff seconds and €0 "
+            "pages). Weeks where nothing material changed cost CounterDiff seconds and €0 "
             "(scenario S3: 0 LLM tokens)."
         )
     else:
-        lines.append("Not computed: needs both manual and RivalDiff runs.")
+        lines.append("Not computed: needs both manual and CounterDiff runs.")
 
     lines += [
         "",
         "## Limitations",
         "",
-        f"- Small sample: {n_manual} manual and {n_rd} RivalDiff runs, one participant per "
+        f"- Small sample: {n_manual} manual and {n_rd} CounterDiff runs, one participant per "
         "scenario and condition; no inferential statistics are claimed.",
         "- Synthetic scenarios written by the team (must-detect lists fixed before prompt tuning).",
         "- Participants are students acting as founders, not the founders themselves.",

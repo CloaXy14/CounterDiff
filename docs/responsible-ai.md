@@ -1,6 +1,6 @@
 # Responsible AI
 
-RivalDiff reads public competitor web pages, finds what changed, and asks free-tier AI models to classify those changes. A founder then decides what each change means before any strategic draft is written. This page explains what data that touches, where it goes, how it can fail, and what we have not solved.
+CounterDiff reads public competitor web pages, finds what changed, and asks free-tier AI models to classify those changes. A founder then decides what each change means before any strategic draft is written. This page explains what data that touches, where it goes, how it can fail, and what we have not solved.
 
 Every statement below describes the code as built (checked against `main` on 2026-12-11), not a plan. Where something from the design spec ([`blueprint.md`](../blueprint.md) §10) is not built, the tables say so.
 
@@ -18,7 +18,7 @@ Every statement below describes the code as built (checked against `main` on 202
 
 ## Privacy notice
 
-**Who runs this.** RivalDiff is a student hackathon project (HETIC 2026, see the [README team section](../README.md#team)). It is a demo, not a commercial service.
+**Who runs this.** CounterDiff is a student hackathon project (HETIC 2026). It is a demo, not a commercial service.
 
 **What we collect.** No accounts, no cookies, no analytics, no third-party scripts. The app stores only what you send it to run an analysis: the URLs or pasted page text, your positioning, your verdicts and rationales, and the drafts. Your IP address is held in memory for rate limiting only. The hosting platform (Render) keeps its own access logs under its own policy.
 
@@ -26,7 +26,7 @@ Every statement below describes the code as built (checked against `main` on 202
 
 **How long.** Runs are deleted automatically after 7 days, or earlier if the free server restarts. You can delete a run at any time with the delete button on the Audit page, which removes the run and everything attached to it.
 
-**What you should not type.** Anything sent to a free AI tier may be kept and read by the provider. Do not enter confidential or personal information in the positioning fields (product name, positioning, ICP, differentiator), the rationale field or the paste fields. If your positioning is sensitive, self-host RivalDiff with a local Ollama model so no text leaves your machine.
+**What you should not type.** Anything sent to a free AI tier may be kept and read by the provider. Do not enter confidential or personal information in the positioning fields (product name, positioning, ICP, differentiator), the rationale field or the paste fields. If your positioning is sensitive, self-host CounterDiff with a local Ollama model so no text leaves your machine.
 
 **Your API key.** If you use "bring your own key", the key stays in your browser's memory, is sent only as a request header, is removed from the request before anything is logged, and is never stored or exported.
 
@@ -67,7 +67,7 @@ Every statement below describes the code as built (checked against `main` on 202
 
 ## Free-tier provider data use
 
-**Design assumption:** anything sent to a free tier may be kept and read by the provider. RivalDiff only sends public competitor diffs and the founder's business text, so that assumption is acceptable for the demo. Founders with sensitive positioning should use local mode.
+**Design assumption:** anything sent to a free tier may be kept and read by the provider. CounterDiff only sends public competitor diffs and the founder's business text, so that assumption is acceptable for the demo. Founders with sensitive positioning should use local mode.
 
 The quotes below are short verbatim excerpts, retrieved on **2026-12-11**. Read the full terms at the linked pages.
 
@@ -150,4 +150,4 @@ Status: **Built** = in the code with tests; **Partial** = the main mitigation is
 
 ## Limitations
 
-> RivalDiff compares public web pages; it cannot see prices behind logins, in images or PDFs, or on pages that only render with JavaScript (paste mode covers those). It cannot tell an A/B test or a regional price from a permanent change with a single fetch, so it says so explicitly and asks you to decide. Its AI classifications come from free-tier models that make mistakes; every quote is checked against the source, but interpretations are opinions, and its self-reported confidence is not calibrated. Severity is relative to the positioning you enter. Copy suggestions are drafts that may need legal review before publication, especially if they name a competitor. The time-saved figures come from a small benchmark (3 participants, synthetic scenarios) and should be read as indicative.
+> CounterDiff compares public web pages; it cannot see prices behind logins, in images or PDFs, or on pages that only render with JavaScript (paste mode covers those). It cannot tell an A/B test or a regional price from a permanent change with a single fetch, so it says so explicitly and asks you to decide. Its AI classifications come from free-tier models that make mistakes; every quote is checked against the source, but interpretations are opinions, and its self-reported confidence is not calibrated. Severity is relative to the positioning you enter. Copy suggestions are drafts that may need legal review before publication, especially if they name a competitor. The time-saved figures come from a small benchmark (3 participants, synthetic scenarios) and should be read as indicative.

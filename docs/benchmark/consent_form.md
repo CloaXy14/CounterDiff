@@ -1,11 +1,11 @@
-# Participant Consent Form: RivalDiff Time-Saved Benchmark
+# Participant Consent Form: CounterDiff Time-Saved Benchmark
 
-**Project:** RivalDiff, a HETIC 2026 hackathon project (student team).
+**Project:** CounterDiff, a HETIC 2026 hackathon project (student team).
 **What we are measuring:** how long a competitor-monitoring task takes with and without our tool, and the quality of the result.
 
 ## What you will do
 
-- Two short tasks (about 15–30 minutes each, with a 5-minute break): one by hand and one with RivalDiff, on fictional companies.
+- Two short tasks (about 15–30 minutes each, with a 5-minute break): one by hand and one with CounterDiff, on fictional companies.
 - A two-question survey at the end.
 
 ## What we record

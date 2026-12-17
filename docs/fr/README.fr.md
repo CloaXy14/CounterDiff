@@ -1,8 +1,8 @@
-# RivalDiff — Documentation Française (HETIC 2026)
+# CounterDiff — Documentation Française (HETIC 2026)
 
 ## English Summary
 
-**RivalDiff** is a deterministic-first competitor positioning and pricing watchdog built for the **AI Agents for Founders Challenge — HETIC 2026** (Devpost).
+**CounterDiff** is a deterministic-first competitor positioning and pricing watchdog built for the **AI Agents for Founders Challenge — HETIC 2026** (Devpost).
 
 - **Live Demo (€0.00):** https://rivaldiff-alpha.vercel.app (FastAPI backend on Render Frankfurt: `https://rivaldiff.onrender.com`)
 - **Core Idea:** Stages 1–2 extract public B2B pages, redact personal contact data, filter boilerplate/noise, and score diffs in deterministic Python at **0 LLM tokens** (short-circuiting at zero tokens when no material change occurs). Only material chunks reach free-tier/open-weight models (`Groq` → `Google AI Studio` → `OpenRouter :free` → local `Ollama`), and execution strictly stops at a server-enforced **Strategic Stance Gate** (`HTTP 409 Conflict` if bypassed) before any battlecard or copy draft is synthesized.
@@ -16,7 +16,7 @@
 
 Les fondateurs et responsables marketing perdent plusieurs heures chaque semaine à vérifier manuellement les pages tarifaires et les messages de leurs concurrents. Les signaux importants (hausse par siège, suppression d'un plan gratuit, nouvelle fonctionnalité clé) se noient dans le bruit HTML, tandis qu'une simple bannière promotionnelle ou un test A/B déclenche souvent une réaction précipitée.
 
-RivalDiff automatise la détection factuelle sans retirer la décision stratégique au fondateur :
+CounterDiff automatise la détection factuelle sans retirer la décision stratégique au fondateur :
 
 1. **Collecte publique et nettoyage (`0` token) :** respecte `robots.txt` (RFC 9309), vérifie les redirections contre le SSRF, supprime les menus/pieds de page et masque toute coordonnée personnelle avant stockage.
 2. **Diff structurel filtré (`0` token) :** ignore les années de copyright, horodatages, bandeaux cookies, jetons CSRF et paramètres UTM. Si aucun bloc ne dépasse le seuil de matérialité (`0.45`), l'analyse s'arrête immédiatement à **0 token LLM**.
@@ -26,7 +26,7 @@ RivalDiff automatise la détection factuelle sans retirer la décision stratégi
 
 ---
 
-## 2. Tester RivalDiff en 60 secondes (0,00 €)
+## 2. Tester CounterDiff en 60 secondes (0,00 €)
 
 1. Ouvrez **https://rivaldiff-alpha.vercel.app** (ou lancez en local avec `docker compose up --build` puis ouvrez `http://localhost:5173`).
    - Si le serveur gratuit Render redémarre (~45 s de mise en veille), attendez la bannière de disponibilité ou cochez **Run in Cached Replay mode**.
@@ -53,7 +53,7 @@ RivalDiff automatise la détection factuelle sans retirer la décision stratégi
 
 ## 3. Architecture Technique
 
-![Architecture RivalDiff](../architecture.png)
+![Architecture CounterDiff](../architecture.png)
 
 Source Mermaid vérifiée sur le code : [`docs/architecture.mmd`](../architecture.mmd) (exportable via `make diagram`).
 
@@ -61,7 +61,7 @@ Source Mermaid vérifiée sur le code : [`docs/architecture.mmd`](../architectur
 
 ## 4. Conformité HETIC 2026 et IA Responsable
 
-| Exigence HETIC 2026 | Implémentation RivalDiff | Référence |
+| Exigence HETIC 2026 | Implémentation CounterDiff | Référence |
 |---|---|---|
 | **Equal Access AI (0,00 €)** | Modèles gratuits / open-weight uniquement ; blocage au démarrage de tout endpoint payant | [`docs/ai-disclosure.md`](../ai-disclosure.md) |
 | **Checkpoint humain obligatoire** | Pause serveur `AWAITING_HUMAN_REVIEW` (`HTTP 409`), intuition à l'aveugle, contre-interprétations | [`docs/human-judgment.md`](../human-judgment.md) |

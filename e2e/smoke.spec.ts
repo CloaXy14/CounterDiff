@@ -177,7 +177,7 @@ test("S1 cached replay completes Gate (with HTTP 409 guard), Draft Review, and v
     const download = await downloadPromise;
     const savedAuditPath = path.join(
       tmpDir,
-      download.suggestedFilename() || `rivaldiff-${runId}-audit.json`,
+      download.suggestedFilename() || `counterdiff-${runId}-audit.json`,
     );
     await download.saveAs(savedAuditPath);
 

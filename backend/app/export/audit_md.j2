@@ -22,7 +22,7 @@
 {%- set inputs_obj = a.inputs | default({}) -%}
 {%- set pos = inputs_obj.positioning | default({}) -%}
 {%- set scenario = a.scenario_id | default(inputs_obj.scenario_id | default(none)) -%}
-# RivalDiff Decision Audit Log — run {{ a.run_id }} (mode: {{ a.mode }}{% if scenario %} · {{ scenario }}{% endif %})
+# CounterDiff Decision Audit Log — run {{ a.run_id }} (mode: {{ a.mode }}{% if scenario %} · {{ scenario }}{% endif %})
 
 Exported {{ a.exported_at }} · state `{{ a.state_at_export }}` · app v{{ a.app_version }}{% if a.git_sha %} (git {{ a.git_sha }}){% endif %} · chain head `{{ a.chain_head }}` ✓
 

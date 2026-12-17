@@ -270,7 +270,7 @@ export default function Progress() {
                       : "Partial ingest notice"}
                   </h2>
                   <p className="mt-1 text-xs leading-5 text-amber-900">
-                    Some target URLs could not be read automatically. RivalDiff
+                    Some target URLs could not be read automatically. CounterDiff
                     never bypasses bot walls or executes third-party scripts —
                     switch to Paste mode to provide the visible page text.
                   </p>

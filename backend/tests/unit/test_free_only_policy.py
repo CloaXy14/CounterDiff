@@ -37,7 +37,7 @@ def test_default_llm_providers_yaml_passes_policy() -> None:
 
 def test_create_app_loads_and_enforces_policy() -> None:
     app = create_app()
-    assert app.title == "RivalDiff API"
+    assert app.title == "CounterDiff API"
 
 
 def test_paid_tier_rejected() -> None:

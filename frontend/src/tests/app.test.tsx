@@ -45,7 +45,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("RivalDiff Phase 4 shell routes", () => {
+describe("CounterDiff shell routes", () => {
   it("renders Setup at / with header widgets", () => {
     window.history.pushState({}, "", "/");
     render(<App />);

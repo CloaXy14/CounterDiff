@@ -1,12 +1,12 @@
 # Third-Party Libraries, Templates, and Tooling
 
-RivalDiff builds on pre-existing open-source libraries, templates, and developer tools. Each component below is used under its own license. No paid vendor SDKs (`openai`, `anthropic`, etc.) are included.
+CounterDiff builds on pre-existing open-source libraries, templates, and developer tools. Each component below is used under its own license. No paid vendor SDKs (`openai`, `anthropic`, etc.) are included.
 
 ## Project Template
 
 | Item | Source | Role | License |
 |---|---|---|---|
-| Vite React-TypeScript (`react-ts`) template | `npm create vite@latest` | Initial SPA build configuration and entry scaffold for `frontend/` (adapted for RivalDiff) | MIT |
+| Vite React-TypeScript (`react-ts`) template | `npm create vite@latest` | Initial SPA build configuration and entry scaffold for `frontend/` (adapted for CounterDiff) | MIT |
 
 ## Backend Python Dependencies (`backend/pyproject.toml`)
 

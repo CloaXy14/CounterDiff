@@ -38,7 +38,7 @@ export default function NoChange() {
     setDownloading("audit.md");
     try {
       const text = await fetchAuditTextExport(id, "audit.md");
-      triggerDownload(`rivaldiff-${id}-audit.md`, text, "text/markdown;charset=utf-8");
+      triggerDownload(`counterdiff-${id}-audit.md`, text, "text/markdown;charset=utf-8");
     } catch (err) {
       setExportError(
         err instanceof ApiError ? err.message : "Failed to download audit.md",
@@ -57,7 +57,7 @@ export default function NoChange() {
     try {
       const payload = await fetchAuditJson(id);
       triggerDownload(
-        `rivaldiff-${id}-audit.json`,
+        `counterdiff-${id}-audit.json`,
         JSON.stringify(payload, null, 2),
         "application/json;charset=utf-8",
       );

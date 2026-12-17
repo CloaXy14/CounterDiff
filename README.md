@@ -1,14 +1,14 @@
-# RivalDiff
+# CounterDiff
 
 **Know what your competitors changed. Decide what it means. €0.00 per run.**
 
-RivalDiff is a deterministic-first competitor positioning and pricing watchdog for early-stage founders and CMOs, built for the **AI Agents for Founders Challenge — HETIC 2026**.
+CounterDiff is a deterministic-first competitor positioning and pricing watchdog for early-stage founders and CMOs, built for the **AI Agents for Founders Challenge — HETIC 2026**.
 
-Python strips boilerplate, scrubs incidental contact strings, aligns content blocks, and scores structural diffs at **0 LLM tokens**. Only changed text above the materiality threshold reaches free-tier or open-weight models. Before RivalDiff generates any battlecard or landing-page copy draft, a server-enforced **Strategic Stance Gate** pauses the run so the founder records an independent read first, sees counter-evidence alongside the AI claim, and supplies a strategic stance and one-sentence rationale.
+Python strips boilerplate, scrubs incidental contact strings, aligns content blocks, and scores structural diffs at **0 LLM tokens**. Only changed text above the materiality threshold reaches free-tier or open-weight models. Before CounterDiff generates any battlecard or landing-page copy draft, a server-enforced **Strategic Stance Gate** pauses the run so the founder records an independent read first, sees counter-evidence alongside the AI claim, and supplies a strategic stance and one-sentence rationale.
 
 ---
 
-## Test RivalDiff in 60 Seconds
+## Test CounterDiff in 60 Seconds
 
 See the standalone judge guide in [`docs/judge-quickstart.md`](docs/judge-quickstart.md) (all paths run at `€0.00`).
 
@@ -95,13 +95,13 @@ make dev
 | `ENABLE_CHAOS` | Enables the demo-only `"Simulate Groq rate limit (429)"` toggle on Setup |
 | `GIT_SHA` | Deployed commit SHA exposed in `/readyz` |
 
-RivalDiff enforces its free-only runtime policy at FastAPI startup (`enforce_free_policy()` in [`registry.py`](backend/app/llm/registry.py)): adding `api.openai.com`, `api.anthropic.com`, any provider with `price_per_mtok_eur != 0`, or an OpenRouter model without `:free` stops startup immediately.
+CounterDiff enforces its free-only runtime policy at FastAPI startup (`enforce_free_policy()` in [`registry.py`](backend/app/llm/registry.py)): adding `api.openai.com`, `api.anthropic.com`, any provider with `price_per_mtok_eur != 0`, or an OpenRouter model without `:free` stops startup immediately.
 
 ---
 
 ## How the 5-Stage Pipeline Works
 
-![RivalDiff full system architecture](docs/architecture.png)
+![CounterDiff full system architecture](docs/architecture.png)
 
 *Full code-verified diagram sources: [`docs/architecture.mmd`](docs/architecture.mmd) · [`docs/architecture.svg`](docs/architecture.svg) · [`docs/architecture.png`](docs/architecture.png) (regenerate via `make diagram`). High-level flow:*
 
@@ -169,7 +169,7 @@ cd backend && uv run pytest tests/unit/test_replay_prompt_hash.py && cd ..
 
 ## HETIC 2026 Rule Compliance Summary
 
-| Rule | Requirement | How RivalDiff enforces it | Code / Verification |
+| Rule | Requirement | How CounterDiff enforces it | Code / Verification |
 |---|---|---|---|
 | **R1.1 & R1.2** | Equal Access AI (`€0.00` runtime; free-tier / open-weight models only) | Startup policy gate rejects paid-only hosts (`api.openai.com`, `api.anthropic.com`), non-zero pricing, or non-`:free` OpenRouter models; zero paid SDKs in `pyproject.toml` | [`llm_providers.yaml`](backend/app/config/llm_providers.yaml), [`registry.py`](backend/app/llm/registry.py), [`test_free_only_policy.py`](backend/tests/unit/test_free_only_policy.py) |
 | **R1.3** | Development-time AI disclosure | Every dev-time AI assistant, model, target scope, and verification check is logged | [`docs/ai-disclosure.md`](docs/ai-disclosure.md) |
@@ -182,14 +182,14 @@ cd backend && uv run pytest tests/unit/test_replay_prompt_hash.py && cd ..
 
 ## Crawling Policy
 
-RivalDiff only inspects public B2B product, pricing, positioning, and changelog pages at a founder's explicit request. For live public URL fetching, RivalDiff operates under these hard bounds:
+CounterDiff only inspects public B2B product, pricing, positioning, and changelog pages at a founder's explicit request. For live public URL fetching, CounterDiff operates under these hard bounds:
 
 - **Honest identification:** Identifies itself as `RivalDiffBot/1.0 (+https://github.com/CloaXy14/RivalDiff#crawling-policy)` and never spoofs browser User-Agent strings.
 - **RFC 9309 `robots.txt` compliance:** Checks `https://<host>/robots.txt` before every fetch (`4xx` permits fetching per RFC 9309; `5xx`, timeouts, or `Disallow` rules block the URL and offer manual text paste instead).
 - **Minimal request footprint:** At most `1` HTTP `GET` per URL per run, at least `1` second between requests to the same host, maximum `3` URLs per run, `2 MB` max body, and IP rate limits enforced by `slowapi`.
 - **No private data, cookies, or bot-wall bypass:** Sends no `Cookie` headers, never logs into private accounts, stops immediately without retrying when HTTP `403`/`429`/`503` challenge markers appear, blocks social/personal-profile domains (`linkedin.com`, `/team`, `/careers`, `/author/`), and scrubs incidental email/phone/handle strings before storage or LLM prompts.
 
-Site owners who want to block automated page checks from RivalDiff can add this rule to their `robots.txt`:
+Site owners who want to block automated page checks from CounterDiff can add this rule to their `robots.txt`:
 
 ```text
 User-agent: RivalDiffBot
@@ -254,9 +254,9 @@ RivalDiff/
 
 ## Third-Party Attribution & References
 
-All pre-existing open-source code, templates, and tools used in RivalDiff are cataloged with their licenses in [`THIRD_PARTY.md`](THIRD_PARTY.md). No proprietary SDKs (`openai`, `anthropic`, or paid SaaS wrappers) are included.
+All pre-existing open-source code, templates, and tools used in CounterDiff are cataloged with their licenses in [`THIRD_PARTY.md`](THIRD_PARTY.md). No proprietary SDKs (`openai`, `anthropic`, or paid SaaS wrappers) are included.
 
-- **Project Template:** The frontend build and React-TypeScript entry scaffold in [`frontend/`](frontend) derive from the official `npm create vite@latest` `react-ts` template (MIT License), adapted for RivalDiff.
+- **Project Template:** The frontend build and React-TypeScript entry scaffold in [`frontend/`](frontend) derive from the official `npm create vite@latest` `react-ts` template (MIT License), adapted for CounterDiff.
 - **Backend Open-Source Stack ([`backend/pyproject.toml`](backend/pyproject.toml)):** `FastAPI` (MIT), `Uvicorn` (BSD-3-Clause), `Pydantic` & `pydantic-settings` (MIT), `HTTPX` & `HTTPCore` (BSD-3-Clause), `BeautifulSoup4` (MIT), `lxml` (BSD-3-Clause), `RapidFuzz` (MIT), `Tiktoken` (MIT), `Jinja2` (BSD-3-Clause), `SQLModel` (MIT), `SlowAPI` (MIT), `Structlog` (MIT / Apache-2.0), `PyYAML` (MIT), alongside dev/verification libraries `Pytest` (MIT), `pytest-asyncio` (Apache-2.0), `respx` (BSD-3-Clause), `Hypothesis` (MPL-2.0), `Ruff` (MIT), `Mypy` (MIT), and `pip-audit` (Apache-2.0).
 - **Frontend Open-Source Stack ([`frontend/package.json`](frontend/package.json)):** `React` & `React DOM` (MIT), `React Router DOM` (MIT), `TanStack Query` (MIT), `Zod` (MIT), `Radix UI` primitives (`react-dialog`, `react-radio-group`, `react-tooltip`, MIT), `Tailwind CSS` (MIT), `Vite` (MIT), `TypeScript` (Apache-2.0), `Vitest` (MIT), `@testing-library/react` & `@testing-library/jest-dom` (MIT), `jsdom` (MIT), and `ESLint` (MIT).
 - **E2E & Container Stack ([`e2e/package.json`](e2e/package.json), [`docker-compose.yml`](docker-compose.yml)):** `@playwright/test` (Apache-2.0), base container images `python:3.12-slim` (Debian / PSF), `node:22-alpine` (MIT / Alpine), `nginx:1.27-alpine` (BSD-2-Clause), `ghcr.io/astral-sh/uv` (MIT / Apache-2.0), and optional `ollama/ollama` (MIT).

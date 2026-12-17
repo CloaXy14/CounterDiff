@@ -19,7 +19,7 @@
 {%- set battlecards = out.battlecard | default([]) if out else [] -%}
 {%- set copies = out.copy_suggestions | default([]) if out else [] -%}
 {%- set confirmations = out.founder_to_confirm | default([]) if out else [] -%}
-# RivalDiff Battlecard & Copy Pack — {{ comp_name }}
+# CounterDiff Battlecard & Copy Pack — {{ comp_name }}
 
 Run `{{ a.run_id }}` · mode: {{ a.mode }} · state: `{{ a.state_at_export }}` · exported {{ a.exported_at }}
 {% if pos.product_name %}

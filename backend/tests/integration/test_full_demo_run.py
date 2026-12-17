@@ -379,13 +379,13 @@ async def test_full_s1_demo_lifecycle_and_delete(
 
             audit_md_resp = await client.get(f"/api/runs/{run_id}/audit.md")
             assert audit_md_resp.status_code == 200
-            assert "RivalDiff Decision Audit Log" in audit_md_resp.text
+            assert "CounterDiff Decision Audit Log" in audit_md_resp.text
             assert "Checkwise" in audit_md_resp.text
             assert "€0.00" in audit_md_resp.text
 
             battlecard_resp = await client.get(f"/api/runs/{run_id}/battlecard.md")
             assert battlecard_resp.status_code == 200
-            assert "RivalDiff Battlecard & Copy Pack" in battlecard_resp.text
+            assert "CounterDiff Battlecard & Copy Pack" in battlecard_resp.text
             assert "Because you decided:" in battlecard_resp.text
             assert rationale_1 in battlecard_resp.text
             # Edited and rejected drafts must not leak the AI text the founder replaced.
@@ -438,7 +438,11 @@ async def test_s1_replay_mode_from_tmp_fixture_and_call2_synthesis(
         ),
         encoding="utf-8",
     )
-    monkeypatch.setattr(routes_runs, "resolve_demo_replay_path", lambda _sid: replay_file)
+
+    def _resolve_replay_path(_sid: str) -> Path:
+        return replay_file
+
+    monkeypatch.setattr(routes_runs, "resolve_demo_replay_path", _resolve_replay_path)
 
     with respx.mock(assert_all_called=False) as mock:
         mock.route(host="testserver").pass_through()

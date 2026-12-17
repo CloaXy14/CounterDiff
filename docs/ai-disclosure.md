@@ -1,6 +1,6 @@
 # AI Disclosure Statement
 
-RivalDiff uses free-tier and open-weight models at runtime for signal classification (Call #1) and stance-conditioned synthesis (Call #2). Fetching, HTML extraction, PII redaction, noise masking, block alignment, materiality scoring, citation verification, and the Strategic Stance Gate run in deterministic Python at 0 tokens.
+CounterDiff uses free-tier and open-weight models at runtime for signal classification (Call #1) and stance-conditioned synthesis (Call #2). Fetching, HTML extraction, PII redaction, noise masking, block alignment, materiality scoring, citation verification, and the Strategic Stance Gate run in deterministic Python at 0 tokens.
 
 No paid API, paid plan or credits are used at runtime; enforced by `test_free_only_policy.py`.
 
@@ -8,7 +8,7 @@ No paid API, paid plan or credits are used at runtime; enforced by `test_free_on
 
 > **Benchmark status:** Live 5-repeat telemetry executed on **2026-12-16** via `scripts/measure_runs.py` (`make measure` profile: `n=5` repeats × `S1`/`S2`/`S3`, `0` replayed attempts, `€0.00` runtime cost). Full auto-generated table: [`docs/ai-disclosure.generated.md`](ai-disclosure.generated.md) · CSV: [`docs/benchmark/token_stats.csv`](benchmark/token_stats.csv) / [`token_runs.csv`](benchmark/token_runs.csv).
 
-| Model | Provider | Role in RivalDiff | Plan | Calls per run | Tokens per run |
+| Model | Provider | Role in CounterDiff | Plan | Calls per run | Tokens per run |
 |---|---|---|---|---|---|
 | `openai/gpt-oss-120b` (open-weight) | Groq | Primary for Call #1 (classification) and Call #2 (synthesis) | Groq free tier | 0–2 | Measured median: `3,169` prompt / `2,010` completion (`5,179` total) on `S1`; `3,758` prompt / `2,441` completion (`6,199` total) on `S2` |
 | `gemini-3.1-flash-lite` | Google AI Studio | Fallback #1 for Call #1 and Call #2 (best S1 grounding in Dec 2026 recordings) (replaces retired `gemini-2.5-flash`) | Free tier (unpaid) | 0 unless fallback | Recorded replay baseline: `2,275` in / `1,107` out on `S1` |

@@ -1,9 +1,9 @@
-# How RivalDiff Works (one page, read in 60 seconds)
+# How CounterDiff Works (one page, read in 60 seconds)
 
-RivalDiff compares last week's copy of a competitor page with today's, and helps you decide what the changes mean for you.
+CounterDiff compares last week's copy of a competitor page with today's, and helps you decide what the changes mean for you.
 
 1. **Start:** click the scenario button the facilitator points to. Your product's positioning is already filled in.
-2. **Progress:** RivalDiff fetches and compares the pages, filters out noise (cookie banners, dates, footers) and sends only the changed text to a free AI model.
+2. **Progress:** CounterDiff fetches and compares the pages, filters out noise (cookie banners, dates, footers) and sends only the changed text to a free AI model.
 3. **Strategic Stance Gate:** one signal at a time.
    - **Step A:** look at the before/after evidence and give your gut reaction: Threat, Noise or Unsure (keys 1 / 2 / 3).
    - **Step B:** read what the AI thinks, and why you might ignore it.

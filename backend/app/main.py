@@ -72,7 +72,7 @@ def create_app(
             with contextlib.suppress(asyncio.CancelledError):
                 await task
 
-    app = FastAPI(title="RivalDiff API", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="CounterDiff API", version="0.1.0", lifespan=lifespan)
     app.state.settings = active_settings
     app.state.registry = registry
     app.state.repo = repo

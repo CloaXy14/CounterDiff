@@ -226,7 +226,7 @@ describe("Phase 6 Setup Paste mode & Wayback guard", () => {
     fillValidSetupForm("https://competitor.example/pricing");
 
     // 1. Empty paste fields must block submission
-    fireEvent.click(screen.getByRole("button", { name: /Run RivalDiff/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Run CounterDiff/i }));
     expect(
       screen.getByText(/Paste at least one T-1 baseline or T0 snapshot/i),
     ).toBeInTheDocument();
@@ -242,7 +242,7 @@ describe("Phase 6 Setup Paste mode & Wayback guard", () => {
       screen.getByText(/Exceeds 200 KB \(204,800 bytes\) limit/i),
     ).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /Run RivalDiff/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Run CounterDiff/i }));
     expect(
       screen.getByText(/Pasted snapshot exceeds 200 KB limit/i),
     ).toBeInTheDocument();
@@ -256,7 +256,7 @@ describe("Phase 6 Setup Paste mode & Wayback guard", () => {
     });
     fireEvent.change(t0Textarea, { target: { value: "   \n  " } });
 
-    fireEvent.click(screen.getByRole("button", { name: /Run RivalDiff/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Run CounterDiff/i }));
 
     await waitFor(() => {
       const postCall = fetchMock.mock.calls.find(
@@ -354,7 +354,7 @@ describe("Phase 6 Setup Paste mode & Wayback guard", () => {
     ).toBe("Baseline Three");
     expect(screen.queryByLabelText(/Public URL 3/i)).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /Run RivalDiff/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Run CounterDiff/i }));
 
     await waitFor(() => {
       const postCall = fetchMock.mock.calls.find(

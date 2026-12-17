@@ -77,7 +77,7 @@ function Header() {
         >
           <BrandMark />
           <span className="text-base font-semibold tracking-tight">
-            RivalDiff
+            CounterDiff
           </span>
         </Link>
 
@@ -136,7 +136,7 @@ export function AppRoutes() {
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs text-slate-600 sm:px-6">
           <span>
-            RivalDiff · MIT License ·{" "}
+            CounterDiff · MIT License ·{" "}
             <a
               href="https://github.com/CloaXy14/RivalDiff/blob/main/docs/responsible-ai.md#privacy-notice"
               target="_blank"

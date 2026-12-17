@@ -1,6 +1,6 @@
 # Human Judgment by Design
 
-RivalDiff is built so that **the agent drafts and the founder decides**. Between reading the evidence and producing anything strategic, the run stops at the **Strategic Stance Gate**. The founder judges each signal before seeing the AI's opinion, then sees the AI's claim and the case against it side by side, and must choose a verdict and explain it in their own words. No battlecard or copy draft exists until every signal has a recorded decision, and the server enforces this, not just the UI.
+CounterDiff is built so that **the agent drafts and the founder decides**. Between reading the evidence and producing anything strategic, the run stops at the **Strategic Stance Gate**. The founder judges each signal before seeing the AI's opinion, then sees the AI's claim and the case against it side by side, and must choose a verdict and explain it in their own words. No battlecard or copy draft exists until every signal has a recorded decision, and the server enforces this, not just the UI.
 
 Every statement below describes the code as built (checked against `main` on 2026-12-12). Where the design spec ([`blueprint.md`](../blueprint.md) §6) is not built, this document says so.
 
@@ -38,7 +38,7 @@ Below-threshold edits are never hidden: the sidebar has a collapsed "Minor chang
 
 ## Why the gate looks like this
 
-| Cognitive risk | Countermeasure in RivalDiff | Measured as |
+| Cognitive risk | Countermeasure in CounterDiff | Measured as |
 |---|---|---|
 | **Anchoring / automation bias**: the founder adopts the AI's severity | Blind-first Step A; the API refuses to change a gut verdict once a decision is saved (409) | `gut_final_changed`, `gut_skipped` |
 | **Panic / confirmation bias**: every change looks like a threat | The counter-interpretation is mandatory (a signal without one fails schema validation and never reaches the gate), has equal visual weight, and comes first on mobile | `verdict_mix` (share of noise / needs-more-evidence) |

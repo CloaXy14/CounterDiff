@@ -212,8 +212,8 @@ def test_report_computes_deltas_from_csv(tmp_path: Path) -> None:
     assert "| S2 Enterprise pivot | 1200 | 400 | 800 | 67% | not graded | not graded |" in text
     assert "| S3 Noise only | 300 | 120 | 180 | 60% |" in text
     assert "| **Median (all runs)** | 900 | 400 | 500 | 56% | | |" in text
-    # Gate time = split2 - split1 for RivalDiff runs with both splits (R2: 190, R6: 230).
-    assert "Median time at the gate: 210 s across 2 RivalDiff runs." in text
+    # Gate time = split2 - split1 for CounterDiff runs with both splits (R2: 190, R6: 230).
+    assert "Median time at the gate: 210 s across 2 CounterDiff runs." in text
     assert "| R3 | rivaldiff | s3 | 0 | 0 | 0 / 0 |  | 0 | short-circuit |" in text
     assert "should be read as indicative" in text
 
